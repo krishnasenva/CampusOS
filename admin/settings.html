@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings | CampusOS Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .settings-panel {
+            background: var(--surface-low);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+        .settings-subnav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .settings-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: 0;
+            border-radius: var(--radius-md);
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .settings-tab:hover {
+            background: var(--surface-low);
+            color: var(--text);
+        }
+        .settings-tab.active {
+            background: var(--surface-high);
+            color: var(--text);
+            font-weight: 600;
+        }
+        .toggle-btn {
+            width: 48px;
+            height: 24px;
+            border-radius: var(--radius-pill);
+            border: 0;
+            padding: 2px;
+            background: var(--border);
+            position: relative;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+        .toggle-btn[aria-checked="true"] {
+            background: var(--primary);
+        }
+        .toggle-handle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            transform: translateX(0);
+            transition: transform 0.2s ease;
+        }
+        .toggle-btn[aria-checked="true"] .toggle-handle {
+            transform: translateX(24px);
+        }
+        .privilege-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background: #fff;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: border-color 0.15s ease, opacity 0.15s ease;
+        }
+        .privilege-option:hover {
+            border-color: var(--border);
+        }
+        .lab-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+        }
+        .lab-tag button {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 0;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+        }
+        .lab-tag button:hover {
+            color: var(--error);
+        }
+        .policy-ring-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .policy-ring-svg {
+            width: 96px;
+            height: 96px;
+            transform: rotate(-90deg);
+        }
+        .save-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: #213145;
+            color: #eaf1ff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+            opacity: 0;
+            transform: translateY(24px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .save-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <a class="brand sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-dark" href="../index.html">
+            <span class="brand-mark">C</span>
+            <span>CampusOS<small>Student Affairs Portal</small></span>
+        </a>
+        <a class="btn btn-primary sidebar-action d-flex align-items-center justify-content-center gap-2" href="club-form.html">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>New Request</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+            <a href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+            <a href="manage-clubs.html"><span class="material-symbols-outlined">groups</span>Clubs &amp; Organizations</a>
+            <a href="manage-users.html"><span class="material-symbols-outlined">badge</span>Users &amp; Members</a>
+            <a href="manage-events.html"><span class="material-symbols-outlined">calendar_today</span>Events &amp; Calendar</a>
+            <a href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+            <a href="announcements.html"><span class="material-symbols-outlined">campaign</span>Announcements</a>
+            <a class="active" href="settings.html" aria-current="page"><span class="material-symbols-outlined">settings</span>Settings</a>
+        </nav>
+        <a class="logout-link" href="../auth/login.html"><span class="material-symbols-outlined">logout</span>Logout</a>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <label class="dashboard-search">
+                <span class="material-symbols-outlined">search</span>
+                <input class="form-control" type="search" placeholder="Search clubs, student IDs, charters...">
+            </label>
+            <div class="header-profile">
+                <div class="d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill border bg-light">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 18px;">school</span>
+                    <span class="small fw-semibold">St. Jude College of Engineering</span>
+                    <span class="badge badge-primary">Chartered</span>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex align-items-center gap-1" type="button">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">file_download</span>
+                    <span>Export CSV Data</span>
+                </button>
+                <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" href="club-form.html">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    <span>Create Club</span>
+                </a>
+                <button class="icon-button position-relative" type="button" title="Notifications">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <button class="icon-button" type="button" title="Help">
+                    <span class="material-symbols-outlined">help_outline</span>
+                </button>
+                <div class="avatar">DV</div>
+                <div class="d-none d-xl-block">
+                    <strong>Dean Vance</strong>
+                    <small>Student Affairs</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Interactive Toast Notification -->
+            <div class="save-toast" id="saveToast" role="status" aria-live="polite">
+                <span class="material-symbols-outlined text-success" data-icon="check_circle">check_circle</span>
+                <span class="small fw-medium">System configuration synchronized across cluster</span>
+            </div>
+
+            <!-- Breadcrumb & Header Section -->
+            <section class="d-flex flex-column gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted">
+                    <span>Campus Governance</span>
+                    <span class="material-symbols-outlined" style="font-size: 14px;" data-icon="chevron_right">chevron_right</span>
+                    <span class="fw-semibold text-dark">System &amp; Platform Settings</span>
+                    <span class="badge badge-primary d-inline-flex align-items-center gap-1 ms-1">
+                        <span class="status-dot m-0"></span>
+                        Runtime Sync Active
+                    </span>
+                </div>
+                <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">CampusOS System &amp; Governance Settings</h1>
+                        <p class="text-muted mb-0">
+                            Configure academic calendar cycles, departmental permissions, registration rules, room reservation guidelines, and administrative audit policies.
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" id="discardBtn" type="button">
+                            <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="undo">undo</span>
+                            <span>Discard Revisions</span>
+                        </button>
+                        <button class="btn btn-primary d-inline-flex align-items-center gap-2" id="saveBtn" type="button">
+                            <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="cloud_done">cloud_done</span>
+                            <span>Save All Changes</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Horizontal Sub-navigation Tabs -->
+            <div class="settings-subnav" role="tablist" aria-label="Settings categories">
+                <button class="settings-tab active" type="button" role="tab" aria-selected="true">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 18px;" data-icon="event_note">event_note</span>
+                    <span>Academic Terms &amp; Calendar</span>
+                </button>
+                <button class="settings-tab" type="button" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="account_tree">account_tree</span>
+                    <span>Departments &amp; Programs</span>
+                </button>
+                <button class="settings-tab" type="button" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="gavel">gavel</span>
+                    <span>Club Governance Bylaws</span>
+                </button>
+                <button class="settings-tab" type="button" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="meeting_room">meeting_room</span>
+                    <span>Room &amp; Venue Rules</span>
+                </button>
+                <button class="settings-tab" type="button" role="tab" aria-selected="false">
+                    <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="security">security</span>
+                    <span>Audit Logs &amp; Security</span>
+                </button>
+            </div>
+
+            <!-- Master Configuration Grid -->
+            <div class="row g-4">
+                <!-- Left Column: Settings Sections -->
+                <div class="col-12 col-xl-8 d-flex flex-column gap-4">
+                    <!-- SECTION 1: Active Academic Cycle & Term Dates -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box" style="width: 40px; height: 40px;">
+                                    <span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow d-block">Section 01</span>
+                                    <h2>Active Academic Cycle &amp; Term Dates</h2>
+                                </div>
+                            </div>
+                            <span class="badge badge-neutral">Synchronized</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Establishes canonical operational cycles for institutional student enrollment, executive committee handovers, and budgetary allocation terms.
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-semibold" for="academicYear">Academic Year</label>
+                                <select class="form-select" id="academicYear">
+                                    <option selected>AY 2025–2026 (Active)</option>
+                                    <option>AY 2024–2025 (Archived)</option>
+                                    <option>AY 2026–2027 (Draft Planning)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-semibold" for="currentSemester">Current Semester</label>
+                                <select class="form-select" id="currentSemester">
+                                    <option selected>Fall Semester 2025</option>
+                                    <option>Spring Semester 2026</option>
+                                    <option>Summer Session 2026</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-semibold" for="termStartDate">Term Start Date</label>
+                                <input class="form-control" id="termStartDate" type="date" value="2025-08-25">
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-semibold" for="termEndDate">Term End Date</label>
+                                <input class="form-control" id="termEndDate" type="date" value="2025-12-19">
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-semibold" for="addDropDeadline">Add/Drop Deadline</label>
+                                <input class="form-control" id="addDropDeadline" type="date" value="2025-09-12">
+                            </div>
+                        </div>
+                        <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1" data-icon="sync">sync</span>
+                                <div>
+                                    <div class="fw-semibold small">SIS Live Synchronization</div>
+                                    <div class="small text-muted">
+                                        Automatically fetches student enrollment rosters, disciplinary flags, and degree candidacy every 15 minutes via Ellucian Banner / PeopleSoft Connector.
+                                    </div>
+                                </div>
+                            </div>
+                            <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle SIS Live Synchronization">
+                                <div class="toggle-handle"></div>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 2: Club Registration & Student Admission Rules -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box" style="width: 40px; height: 40px;">
+                                    <span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow d-block">Section 02</span>
+                                    <h2>Club Registration &amp; Student Admission Rules</h2>
+                                </div>
+                            </div>
+                            <span class="badge badge-neutral">Bylaw Enforced</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Establishes eligibility criteria, chartering petition signatures, academic standing prerequisites, and privileged permission granting.
+                        </p>
+                        <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <div class="fw-semibold small">Self-Registration for Students</div>
+                                <div class="small text-muted">
+                                    Any verified <code class="px-1 py-0.5 rounded bg-white text-dark">@campus.edu</code> email can create a student profile and request club membership.
+                                </div>
+                            </div>
+                            <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle Self-Registration for Students">
+                                <div class="toggle-handle"></div>
+                            </button>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <div class="settings-panel h-100 d-flex flex-column gap-2">
+                                    <label class="form-label small fw-semibold mb-0" for="minSignatures">Minimum Founding Signatures for New Club</label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-control" id="minSignatures" max="100" min="5" type="number" value="15">
+                                        <span class="small text-muted flex-shrink-0">Students</span>
+                                    </div>
+                                    <small class="text-muted">Verified enrolled student signatures required prior to formal Student Affairs petition.</small>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <div class="settings-panel h-100 d-flex flex-column gap-2">
+                                    <label class="form-label small fw-semibold mb-0" for="minGpa">Minimum Cumulative GPA for Executive Leadership</label>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-control" id="minGpa" type="text" value="3.00 GPA">
+                                        <span class="badge badge-primary flex-shrink-0">Bylaw #4.12</span>
+                                    </div>
+                                    <small class="text-muted">Mandatory GPA floor for Presidents, Vice Presidents, and Treasurers.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <div class="fw-semibold small">Faculty Advisor Verification Requirement</div>
+                                <div class="small text-muted">
+                                    Mandatory DocuSign integration required prior to charter approval. Academic advisors receive auto-notified digital affidavits.
+                                </div>
+                            </div>
+                            <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle Faculty Advisor Verification Requirement">
+                                <div class="toggle-handle"></div>
+                            </button>
+                        </div>
+                        <div class="settings-panel d-flex flex-column gap-2">
+                            <span class="small fw-semibold">Leadership Role Elevation Privileges</span>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <label class="privilege-option h-100">
+                                        <input checked class="form-check-input mt-1 flex-shrink-0" name="leadership_privilege" type="radio">
+                                        <div>
+                                            <div class="small fw-semibold">Institutional Strict (Recommended)</div>
+                                            <small class="text-muted d-block">Only College Admins can grant Club Leader / Presidential privileges (Enforced).</small>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label class="privilege-option h-100 opacity-75">
+                                        <input class="form-check-input mt-1 flex-shrink-0" name="leadership_privilege" type="radio">
+                                        <div>
+                                            <div class="small fw-semibold">Delegated Autonomy</div>
+                                            <small class="text-muted d-block">Outgoing Presidents can transfer credentials directly with 48h admin veto window.</small>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: Facility Reservation & Venue Policies -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box" style="width: 40px; height: 40px;">
+                                    <span class="material-symbols-outlined" data-icon="domain">domain</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow d-block">Section 03</span>
+                                    <h2>Facility Reservation &amp; Venue Policies</h2>
+                                </div>
+                            </div>
+                            <span class="badge badge-neutral">Campus Operations</span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Controls lead times, room conflict heuristics, and restricted high-security lab credentials.
+                        </p>
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-semibold" for="advanceNotice">Advance Reservation Notice</label>
+                                <select class="form-select" id="advanceNotice">
+                                    <option selected>Minimum 48 Hours in Advance</option>
+                                    <option>Minimum 24 Hours in Advance</option>
+                                    <option>Minimum 7 Calendar Days (Special Halls)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-semibold" for="capacityBuffer">Maximum Venue Capacity Buffer</label>
+                                <input class="form-control" id="capacityBuffer" type="text" value="90% Max Fire Code Threshold">
+                            </div>
+                        </div>
+                        <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                            <div>
+                                <div class="fw-semibold small">Automatic Conflict Detection</div>
+                                <div class="small text-muted">
+                                    Active (Prevents overlapping room bookings across all academic units, sports schedules, and student clubs).
+                                </div>
+                            </div>
+                            <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle Automatic Conflict Detection">
+                                <div class="toggle-handle"></div>
+                            </button>
+                        </div>
+                        <div class="settings-panel d-flex flex-column gap-2">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="small fw-semibold">High-Performance Computing (HPC) Lab 102 Authorization</span>
+                                <a class="text-link small" href="manage-clubs.html">+ Authorize Club</a>
+                            </div>
+                            <small class="text-muted">Organizations granted smartcard badge authorization for Server Complex Lab 102.</small>
+                            <div class="d-flex flex-wrap gap-2 pt-1">
+                                <span class="lab-tag">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px;" data-icon="memory">memory</span>
+                                    <span>AI &amp; Machine Learning Guild</span>
+                                    <button type="button" aria-label="Remove AI & Machine Learning Guild"><span class="material-symbols-outlined" style="font-size: 14px;" data-icon="close">close</span></button>
+                                </span>
+                                <span class="lab-tag">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px;" data-icon="precision_manufacturing">precision_manufacturing</span>
+                                    <span>Robotics Society</span>
+                                    <button type="button" aria-label="Remove Robotics Society"><span class="material-symbols-outlined" style="font-size: 14px;" data-icon="close">close</span></button>
+                                </span>
+                                <span class="lab-tag">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px;" data-icon="terminal">terminal</span>
+                                    <span>ACM Chapter</span>
+                                    <button type="button" aria-label="Remove ACM Chapter"><span class="material-symbols-outlined" style="font-size: 14px;" data-icon="close">close</span></button>
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: Notification & Announcement Broadcast Settings -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box" style="width: 40px; height: 40px;">
+                                    <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow d-block">Section 04</span>
+                                    <h2>Notification &amp; Announcement Broadcast Settings</h2>
+                                </div>
+                            </div>
+                            <span class="badge badge-neutral">Compliance</span>
+                        </div>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <div class="fw-semibold small">Campus-Wide Announcement Approval</div>
+                                    <div class="small text-muted">
+                                        Requires Dean of Students electronic sign-off prior to dispatching mass push notifications or emails.
+                                    </div>
+                                </div>
+                                <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle Campus-Wide Announcement Approval">
+                                    <div class="toggle-handle"></div>
+                                </button>
+                            </div>
+                            <div class="settings-panel d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <div class="fw-semibold small">Automatic Student Recommendation Engine</div>
+                                    <div class="small text-muted">
+                                        Active (Rule-based prerequisite match based on Major, Semester, and verified Skill Level).
+                                    </div>
+                                </div>
+                                <button aria-checked="true" class="toggle-btn" role="switch" type="button" aria-label="Toggle Automatic Student Recommendation Engine">
+                                    <div class="toggle-handle"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column: Audit, Diagnostics & System Versioning -->
+                <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+                    <!-- SECTION 5: Platform Version & Audit Information -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box" style="width: 40px; height: 40px;">
+                                    <span class="material-symbols-outlined" data-icon="verified">verified</span>
+                                </div>
+                                <div>
+                                    <span class="eyebrow d-block">Section 05</span>
+                                    <h2>Platform Version &amp; Audit</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="settings-panel">
+                                <small class="text-muted text-uppercase fw-semibold d-block mb-1">CampusOS Core Engine</small>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <span class="small fw-semibold">v2.4.2 Enterprise Collegiate</span>
+                                    <span class="badge badge-success">LTS Stable</span>
+                                </div>
+                            </div>
+                            <div class="settings-panel">
+                                <small class="text-muted text-uppercase fw-semibold d-block mb-1">Build Release</small>
+                                <span class="small fw-medium">November 2025 • Build #8942-PROD</span>
+                            </div>
+                            <div class="settings-panel">
+                                <small class="text-muted text-uppercase fw-semibold d-block mb-1">Database Infrastructure</small>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 18px;" data-icon="database">database</span>
+                                    <span class="small">St. Jude University Production Cluster</span>
+                                </div>
+                                <small class="text-muted d-block ms-4">Hardware Security Module (Encrypted AES-256)</small>
+                            </div>
+                            <div class="settings-panel">
+                                <small class="text-muted text-uppercase fw-semibold d-block mb-1">Super-Admin Audit Sign-off</small>
+                                <div class="d-flex align-items-center gap-2 mt-1">
+                                    <div class="avatar" style="width: 32px; height: 32px; font-size: 12px;">MV</div>
+                                    <div>
+                                        <div class="small fw-semibold lh-sm">Dean Marcus Vance</div>
+                                        <small class="text-muted">Office of Student Affairs</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Metric Visualizer -->
+                        <div class="settings-panel text-center d-flex flex-column align-items-center gap-2">
+                            <div class="policy-ring-wrap">
+                                <svg class="policy-ring-svg" viewBox="0 0 36 36">
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#d3e4fe" stroke-width="3.5"></path>
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#2563eb" stroke-dasharray="98, 100" stroke-linecap="round" stroke-width="3.5"></path>
+                                </svg>
+                                <div class="position-absolute d-flex flex-column align-items-center">
+                                    <strong class="h6 mb-0">98%</strong>
+                                    <small class="text-muted text-uppercase" style="font-size: 9px;">Policy Score</small>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="small fw-semibold mb-1">FERPA / Title IX Compliant</h4>
+                                <p class="small text-muted mb-0">All automated data routing meets institutional security protocol v4.1</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Campus Server Health Card -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary" style="font-size: 20px;" data-icon="dns">dns</span>
+                                <span class="small fw-semibold">Cluster Telemetry</span>
+                            </div>
+                            <span class="badge badge-primary">Node 01-East</span>
+                        </div>
+                        <div class="d-flex flex-column gap-3">
+                            <div>
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span>Database Query Latency</span>
+                                    <span class="fw-semibold text-primary">12 ms</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" role="progressbar" style="width: 18%;" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span>OAuth Session Cache Load</span>
+                                    <span class="fw-semibold text-primary">42%</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" role="progressbar" style="width: 42%;" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="btn btn-outline-primary btn-sm w-100" href="reports.html">View Complete System Logs</a>
+                    </section>
+
+                    <!-- Institutional Notice Callout -->
+                    <section class="settings-panel d-flex align-items-start gap-3">
+                        <span class="material-symbols-outlined text-primary flex-shrink-0 mt-1" style="font-size: 20px;" data-icon="policy">policy</span>
+                        <div>
+                            <div class="small fw-semibold mb-1">Governance Lockdown Notice</div>
+                            <small class="text-muted d-block">
+                                Modifications made to academic terms automatically re-index club room reservations. System administrators will receive an authenticated audit webhook confirmation upon committing.
+                            </small>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

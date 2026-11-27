@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_standard" name="shell-type"/>
+  <title>CampusOS - St. Jude College of Engineering Student Clubs Portal</title>
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous"/>
+  <!-- Project Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+
+  <!-- Inter Google Font -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap 5.3.3 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <!-- Page Module -->
+  <script type="module" src="../js/pages/login.js"></script>
+</head>
+<body class="auth-page d-flex flex-column min-vh-100">
+  <!-- TOP NAVBAR COMPONENT -->
+  <header class="border-bottom bg-white sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../index.html">
+          <span class="brand-mark">
+            <span class="material-symbols-outlined fs-5" data-icon="shield">shield</span>
+          </span>
+          <span>CampusOS</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../public/clubs.html">Clubs Directory</a></li>
+            <li class="nav-item"><a class="nav-link" href="../public/events.html">Events Calendar</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <a class="btn btn-outline-secondary border-0" href="login.html">Login</a>
+            <a class="btn btn-primary d-inline-flex align-items-center gap-1" href="register.html">
+              <span class="material-symbols-outlined fs-6" data-icon="badge">badge</span>
+              <span>Student Register</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CANVAS -->
+  <main class="auth-main flex-grow-1 flex-column">
+    <div class="container d-flex flex-column align-items-center">
+      <!-- Main Authentication Card -->
+      <div class="card auth-card border-0 shadow-sm">
+        <div class="card-body p-4 p-sm-5">
+          <!-- Brand & Collegiate Emblem -->
+          <div class="d-flex flex-column align-items-center text-center">
+            <div class="mb-3 d-flex align-items-center justify-content-center">
+              <div class="d-flex align-items-center justify-content-center bg-primary text-white rounded-4 shadow-sm" style="width: 56px; height: 56px;">
+                <span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 1;">school</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-center gap-1 mb-1">
+              <span class="fs-4 fw-bold text-dark">Campus</span>
+              <span class="fs-4 fw-bold text-primary">OS</span>
+            </div>
+            <p class="eyebrow mb-2">Collegiate Network</p>
+            <h1 class="h4 fw-semibold text-dark mb-1">Welcome to CampusOS</h1>
+            <p class="small text-secondary mb-0" style="max-width: 300px;">
+              Sign in with your university institutional credentials to access your campus portal.
+            </p>
+
+            <!-- Role Badge Strip -->
+            <div class="role-badges mt-3">
+              <span class="d-inline-flex align-items-center gap-1 fw-medium text-primary">
+                <span class="role-dot active"></span>
+                Student
+              </span>
+              <span class="text-secondary">&bull;</span>
+              <span class="d-inline-flex align-items-center gap-1 fw-medium text-secondary">
+                <span class="role-dot inactive"></span>
+                Club Leader
+              </span>
+              <span class="text-secondary">&bull;</span>
+              <span class="d-inline-flex align-items-center gap-1 fw-medium text-secondary">
+                <span class="role-dot inactive"></span>
+                Administrator
+              </span>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <form class="mt-4 d-flex flex-column gap-3" id="loginForm">
+            <!-- University Email Field -->
+            <div>
+              <label class="form-label small mb-1" for="campus-email">
+                University Email Address
+              </label>
+              <div class="form-icon-input">
+                <span class="material-symbols-outlined pe-none">mail</span>
+                <input class="form-control" id="campus-email" name="email" placeholder="alex.morgan@campus.edu" required="" style="padding-right: 112px;" type="email"/>
+                <span class="position-absolute top-50 end-0 translate-middle-y me-3 badge bg-light text-secondary fw-medium pe-none">
+                  @campus.edu
+                </span>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div>
+              <label class="form-label small mb-1" for="campus-password">
+                Password
+              </label>
+              <div class="form-icon-input">
+                <span class="material-symbols-outlined pe-none">lock</span>
+                <input class="form-control pe-5" id="campus-password" name="password" placeholder="••••••••••••" required="" type="password"/>
+                <button aria-label="Toggle password visibility" class="icon-button position-absolute top-50 end-0 translate-middle-y me-2 d-flex align-items-center justify-content-center p-1" id="togglePasswordBtn" type="button">
+                  <span class="material-symbols-outlined position-static" id="passwordIcon" style="transform: none;">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end pt-1">
+              <a class="small text-primary text-decoration-none fw-medium" href="#" data-feature-unavailable>
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Primary Action Button -->
+            <button class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 mt-1" type="submit">
+              <span>Sign In to CampusOS</span>
+              <span class="material-symbols-outlined fs-5">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Institutional SSO Divider -->
+          <div class="auth-divider">
+            <span>Or continue with Institutional SSO</span>
+          </div>
+
+          <!-- Single Sign-On Button -->
+          <button class="btn btn-light w-100 border d-flex align-items-center justify-content-center gap-2 fw-medium" type="button" data-feature-unavailable>
+            <span class="material-symbols-outlined text-primary fs-5">account_balance</span>
+            <span>Single Sign-On (InCommon / Canvas SIS)</span>
+          </button>
+
+          <!-- V1 Demo Quick Login -->
+          <div class="mt-3 p-3 rounded-3 bg-light border">
+            <p class="small fw-semibold text-secondary mb-2 text-center">Demo Accounts (V1 localStorage)</p>
+            <p class="small text-secondary mb-2 text-center">Shared demo password: <code>campusos-demo</code></p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center">
+              <button type="button" class="btn btn-sm btn-outline-primary" data-demo-email="alex.morgan@campus.edu">Student</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-demo-email="sarah.jenkins@campus.edu">Coordinator</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-demo-email="dean.vance@campus.edu">Admin</button>
+            </div>
+          </div>
+
+          <!-- Registration CTA Notice -->
+          <div class="mt-4 pt-3 border-top text-center">
+            <p class="small text-secondary mb-0">
+              New to the student portal?
+              <a class="text-primary fw-semibold text-decoration-none ms-1" href="register.html">
+                Register for a Student Account
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security & Institutional Governance Strip -->
+      <div class="mt-4 d-flex flex-column align-items-center text-center gap-1 px-3">
+        <p class="small text-secondary mb-0">Academic demonstration only. Accounts and role checks are stored in this browser and are not secure authentication.</p>
+        <p class="small text-secondary mb-0">
+          St. Jude College of Engineering Authorized Information System
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPREHENSIVE FOOTER COMPONENT -->
+  <footer class="border-top bg-white mt-auto py-4">
+    <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+      <div class="d-flex flex-column gap-2 align-items-center align-items-md-start">
+        <div class="d-flex align-items-center gap-2">
+          <span class="brand-mark" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span class="material-symbols-outlined" style="font-size: 14px;" data-icon="shield">shield</span>
+          </span>
+          <span class="fs-5 fw-bold text-dark">CampusOS</span>
+        </div>
+        <p class="small text-secondary mb-0">
+          © 2025 CampusOS Collegiate Network. Authorized University Partner.
+        </p>
+      </div>
+      <!-- Links Cluster -->
+      <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4">
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>About Portal</a>
+        <a class="small text-secondary text-decoration-none" href="../public/clubs.html">Clubs Directory</a>
+        <a class="small text-secondary text-decoration-none" href="../public/events.html">Events Calendar</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Campus Safety</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Privacy Policy</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Terms of Governance</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

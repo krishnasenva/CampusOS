@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Club | CampusOS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <script type="module" src="../js/pages/leader.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <a class="brand sidebar-brand" href="../index.html">
+            <span class="brand-mark">C</span>
+            <span>CampusOS<small>Leader Portal</small></span>
+        </a>
+        <a class="btn btn-primary sidebar-action d-inline-flex align-items-center justify-content-center gap-2" href="event-form.html">
+            <span class="material-symbols-outlined">add</span>New Request
+        </a>
+        <nav class="sidebar-nav" aria-label="Leader navigation">
+            <a href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Overview</a>
+            <a class="active" aria-current="page" href="my-club.html"><span class="material-symbols-outlined">groups</span>My Club</a>
+            <a href="members.html"><span class="material-symbols-outlined">badge</span>Members</a>
+            <a href="member-requests.html"><span class="material-symbols-outlined">person_add</span>Member Requests <em>4</em></a>
+            <a href="manage-events.html"><span class="material-symbols-outlined">event</span>Event Management</a>
+            <a href="proposals.html"><span class="material-symbols-outlined">rate_review</span>Proposals <em>2</em></a>
+            <a href="calendar.html"><span class="material-symbols-outlined">calendar_month</span>Smart Calendar</a>
+            <a href="announcements.html"><span class="material-symbols-outlined">campaign</span>Announcements</a>
+        </nav>
+        <a class="logout-link" href="../auth/login.html"><span class="material-symbols-outlined">logout</span>Logout</a>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div class="dashboard-search">
+                <span class="material-symbols-outlined">search</span>
+                <input class="form-control" placeholder="Search club members, events, proposals..." type="text">
+            </div>
+            <div class="header-profile">
+                <button aria-label="Notifications" class="icon-button position-relative" type="button">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="position-absolute top-0 end-0 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <div class="avatar bg-primary text-white">SJ</div>
+                <div>
+                    <strong>Sarah Jenkins</strong>
+                    <small>AI &amp; ML Guild President</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Top Section Header -->
+            <section class="welcome-card">
+                <div>
+                    <p class="eyebrow mb-1">Chapter Administration &bull; Academic Year 2025-2026</p>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <h1ś class="mb-0">Club Profile &amp; Chapter Overview</h1>
+                        <span class="badge badge-primary d-inline-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined" style="font-size: 15px; font-variation-settings: 'FILL' 1;">verified</span>
+                            Senate Chartered Tier-1
+                        </span>
+                    </div>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-outline-secondary border d-inline-flex align-items-center gap-2" type="button">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span>
+                        View Public Page
+                    </button>
+                    <button class="btn btn-primary d-inline-flex align-items-center gap-2" type="button">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">edit</span>
+                        Edit Profile
+                    </button>
+                </div>
+            </section>
+
+            <!-- Metric Stat Cards (4-column grid) -->
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span>Total Members</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">groups</span>
+                        </div>
+                    </div>
+                    <strong>185 Active</strong>
+                    <small class="d-inline-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined" style="font-size: 15px;">trending_up</span>
+                        +12 enrolled this month
+                    </small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span>Term Budget Remaining</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">account_balance_wallet</span>
+                        </div>
+                    </div>
+                    <strong>3,450 <span class="text-muted fw-normal fs-6 text-lowercase">/ $5,000</span></strong>
+                    <div class="progress my-2" style="height: 6px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 69%;" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <small class="text-muted">69% discretionary funds remaining</small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span>Events Hosted</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">event_available</span>
+                        </div>
+                    </div>
+                    <strong>8 Completed</strong>
+                    <small class="text-muted d-flex align-items-center gap-2">
+                        <span class="badge badge-primary">3 upcoming</span>
+                        scheduled this term
+                    </small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span>Overall Engagement</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">insights</span>
+                        </div>
+                    </div>
+                    <strong>92% Attendance Avg</strong>
+                    <small class="d-inline-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined" style="font-size: 15px;">verified</span>
+                        Exceeds charter standard (75%)
+                    </small>
+                </article>
+            </section>
+
+            <!-- Main Asymmetric Grid: 8 cols left, 4 cols right -->
+            <div class="row g-4 align-items-start">
+                <!-- LEFT COLUMN (8 Columns) -->
+                <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+                    <!-- Card: Club Details & Charter Information -->
+                    <section class="dashboard-card">
+                        <div class="card-heading mb-4">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary">badge</span>
+                                    <h2>Club Details &amp; Charter Information</h2>
+                                </div>
+                                <p class="text-muted small mb-0 mt-1">Official registry record under the Campus Activities Council.</p>
+                            </div>
+                            <span class="badge badge-primary">AIML-112</span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light-subtle border h-100">
+                                    <span class="eyebrow d-block mb-1">Official Student Organization Name</span>
+                                    <div class="fw-semibold">AI &amp; Machine Learning Guild</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light-subtle border h-100">
+                                    <span class="eyebrow d-block mb-1">Academic Affiliation</span>
+                                    <div class="fw-semibold">School of Computing &amp; Data Sciences</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light-subtle border h-100">
+                                    <span class="eyebrow d-block mb-1">Faculty Coordinator</span>
+                                    <div class="fw-semibold">
+                                        Prof. Elena Rostova
+                                        <span class="text-muted fw-normal small">(Dept. of AI &amp; Computing)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light-subtle border h-100">
+                                    <span class="eyebrow d-block mb-1">Primary Meeting Cadence</span>
+                                    <div class="fw-semibold d-flex align-items-center gap-1">
+                                        <span class="material-symbols-outlined text-primary" style="font-size: 16px;">schedule</span>
+                                        Wednesdays, 5:30 PM – 7:00 PM
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Meeting Logistics Detailed Banner -->
+                        <div class="p-3 rounded-3 bg-light-subtle border d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box flex-shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">Computing Center Lab 102 (HPC Annex)</div>
+                                    <div class="text-muted small">Physical seats reserved weekly &bull; Hybrid interactive Discord live-stream</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-primary flex-shrink-0">Room Permit #L102-F25</span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="eyebrow d-block mb-2">Charter Purpose &amp; Mission</label>
+                            <p class="mb-0 p-3 rounded-3 bg-light-subtle border text-secondary" style="line-height: 1.6;">
+                                The AI &amp; Machine Learning Guild empowers undergraduate and graduate scholars through peer-led deep learning research, hands-on infrastructure training, and campus-wide AI hackathons. Members gain direct access to our 8-node GPU compute cluster to develop open-source models, run collaborative inference pipelines, and incubate real-world applied intelligence projects for university sustainability and automation.
+                            </p>
+                        </div>
+
+                        <!-- Active Technical Stacks Tags -->
+                        <div>
+                            <label class="eyebrow d-block mb-2">Active Technical Stacks &amp; Frameworks</label>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-primary"></span> PyTorch
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-warning"></span> TensorFlow
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-warning"></span> HuggingFace
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-success"></span> CUDA
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-info"></span> Python 3.11
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-info"></span> Docker
+                                </span>
+                                <span class="badge badge-neutral d-inline-flex align-items-center gap-1 px-3 py-2">
+                                    <span class="status-dot m-0 bg-primary"></span> OpenCV
+                                </span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Card: Active Workstreams & Sub-teams -->
+                    <section class="dashboard-card">
+                        <div class="card-heading mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">developer_board</span>
+                                <h2>Active Workstreams &amp; Sub-teams</h2>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1" type="button">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+                                Add Project
+                            </button>
+                        </div>
+                        <p class="text-muted small mb-3">Track sprint progression across dedicated student research divisions.</p>
+
+                        <!-- Workstream 1 -->
+                        <div class="list-row">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box flex-shrink-0">
+                                    <span class="material-symbols-outlined">smart_toy</span>
+                                </div>
+                                <div>
+                                    <h3 class="h6 mb-1 fw-semibold">Autonomous Rover Vision Subsystem</h3>
+                                    <p class="text-muted small mb-0">Lead: Alex Morgan &bull; 8 active contributors</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge badge-primary">In Progress</span>
+                                <button aria-label="Workstream options" class="icon-button" type="button">
+                                    <span class="material-symbols-outlined">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Workstream 2 -->
+                        <div class="list-row">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box flex-shrink-0">
+                                    <span class="material-symbols-outlined">manage_search</span>
+                                </div>
+                                <div>
+                                    <h3 class="h6 mb-1 fw-semibold">Campus RAG Search System</h3>
+                                    <p class="text-muted small mb-0">Lead: Marcus Chen &bull; 6 active contributors</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge badge-neutral">Beta Testing</span>
+                                <button aria-label="Workstream options" class="icon-button" type="button">
+                                    <span class="material-symbols-outlined">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Workstream 3 -->
+                        <div class="list-row border-bottom-0 pb-0">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="icon-box flex-shrink-0">
+                                    <span class="material-symbols-outlined">psychology</span>
+                                </div>
+                                <div>
+                                    <h3 class="h6 mb-1 fw-semibold">Weekly Neural Networks Study Circle</h3>
+                                    <p class="text-muted small mb-0">Lead: Sarah Jenkins &bull; 24 regular attendees</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge badge-success">Active</span>
+                                <button aria-label="Workstream options" class="icon-button" type="button">
+                                    <span class="material-symbols-outlined">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN (4 Columns) -->
+                <div class="col-12 col-lg-4 d-flex flex-column gap-4">
+                    <!-- Card: Quick Actions -->
+                    <section class="dashboard-card">
+                        <div class="card-heading mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">bolt</span>
+                                <h2>Quick Actions</h2>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column gap-2">
+                            <button class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2" type="button">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span>
+                                Create New Event
+                            </button>
+                            <button class="btn btn-outline-secondary border w-100 d-flex align-items-center justify-content-between" type="button">
+                                <span class="d-inline-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined text-muted" style="font-size: 18px;">person_add</span>
+                                    Review Member Requests
+                                </span>
+                                <span class="badge badge-primary">4 Pending</span>
+                            </button>
+                            <button class="btn btn-outline-secondary border w-100 d-inline-flex align-items-center gap-2" type="button">
+                                <span class="material-symbols-outlined text-muted" style="font-size: 18px;">campaign</span>
+                                Broadcast Announcement
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Card: Executive Board Roster -->
+                    <section class="dashboard-card">
+                        <div class="card-heading mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">shield_person</span>
+                                <h2>Executive Board</h2>
+                            </div>
+                            <span class="text-muted small fw-semibold">4 Seats Occupied</span>
+                        </div>
+
+                        <!-- Officer 1: President -->
+                        <div class="member-row">
+                            <div class="avatar bg-primary text-white">SJ</div>
+                            <div>
+                                <strong>Sarah Jenkins</strong>
+                                <p class="small">Senior &bull; B.S. Computer Science</p>
+                            </div>
+                            <span class="badge badge-primary">President</span>
+                        </div>
+
+                        <!-- Officer 2: Vice President -->
+                        <div class="member-row">
+                            <div class="avatar">AM</div>
+                            <div>
+                                <strong>Alex Morgan</strong>
+                                <p class="small">Junior &bull; B.S. Computer Science</p>
+                            </div>
+                            <span class="badge badge-neutral">Vice President</span>
+                        </div>
+
+                        <!-- Officer 3: Treasurer -->
+                        <div class="member-row">
+                            <div class="avatar">DK</div>
+                            <div>
+                                <strong>David Kim</strong>
+                                <p class="small">Senior &bull; B.S. Info Technology</p>
+                            </div>
+                            <span class="badge badge-neutral">Treasurer</span>
+                        </div>
+
+                        <!-- Officer 4: Event Secretary -->
+                        <div class="member-row border-bottom-0 pb-2">
+                            <div class="avatar">ML</div>
+                            <div>
+                                <strong>Maya Lin</strong>
+                                <p class="small">Junior &bull; B.S. Data Science</p>
+                            </div>
+                            <span class="badge badge-neutral">Secretary</span>
+                        </div>
+
+                        <button class="btn btn-outline-secondary border w-100 mt-3 d-inline-flex align-items-center justify-content-center gap-2" type="button">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">manage_accounts</span>
+                            Manage Officer Seats
+                        </button>
+                    </section>
+
+                    <!-- Card: Charter Health & Compliance Check -->
+                    <section class="dashboard-card">
+                        <div class="card-heading mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-success">verified_user</span>
+                                <h2>Charter Compliance</h2>
+                            </div>
+                            <span class="badge badge-success">100% In Good Standing</span>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="fw-medium small">Senate Re-charter Status</span>
+                            <span class="text-success fw-semibold small d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                                May 2026
+                            </span>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="fw-medium small">Minimum Active Members</span>
+                            <span class="text-success fw-semibold small d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                                185 / 25 Req.
+                            </span>
+                        </div>
+
+                        <div class="status-row">
+                            <span class="fw-medium small">Faculty Advisor Attestation</span>
+                            <span class="text-success fw-semibold small d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                                Signed &bull; E. Rostova
+                            </span>
+                        </div>
+
+                        <div class="status-row border-bottom-0 pb-2">
+                            <span class="fw-medium small">Quarterly Financial Ledger</span>
+                            <span class="text-success fw-semibold small d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                                Submitted on time
+                            </span>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-top text-center">
+                            <a class="text-link small" href="#">
+                                Download Official Senate PDF Transcript
+                                <span class="material-symbols-outlined">download</span>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

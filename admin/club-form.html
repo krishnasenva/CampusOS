@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOS - College Admin Governance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .surface-low-box {
+            background: var(--surface-low);
+            border-radius: var(--radius-md);
+        }
+        .surface-container-box {
+            background: var(--surface-container);
+            border-radius: var(--radius-sm);
+        }
+        .input-icon-wrap {
+            position: relative;
+        }
+        .input-icon-left {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #737686;
+            font-size: 18px;
+            pointer-events: none;
+        }
+        .input-icon-right {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .crest-preview-box {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+        .crest-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .crest-overlay-btn {
+            position: absolute;
+            inset: 0;
+            border: 0;
+            background: rgba(11, 28, 48, 0.45);
+            color: #fff;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease;
+        }
+        .crest-preview-box:hover .crest-overlay-btn {
+            opacity: 1;
+        }
+        .color-swatch-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 0;
+            padding: 0;
+            transition: transform 0.15s ease;
+        }
+        .color-swatch-btn:hover {
+            transform: scale(1.1);
+        }
+        .color-swatch-btn.active {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+        .rich-toolbar-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 4px 6px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rich-toolbar-btn:hover {
+            background: var(--surface-container);
+            color: var(--text);
+        }
+        .rich-toolbar-btn .material-symbols-outlined {
+            font-size: 18px;
+        }
+    </style>
+    <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <div>
+            <a class="brand sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-reset" href="../index.html">
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined">shield</span>
+                </span>
+                <span>
+                    <strong>CampusOS</strong>
+                    <small>Student Affairs Portal</small>
+                </span>
+            </a>
+            <a class="btn btn-primary sidebar-action w-100 d-flex align-items-center justify-content-center gap-2" href="club-form.html">
+                <span class="material-symbols-outlined" style="font-size: 18px;">add_circle</span>
+                <span>New Request</span>
+            </a>
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+                <a href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+                <a class="active" href="manage-clubs.html"><span class="material-symbols-outlined">groups</span>Clubs &amp; Organizations</a>
+                <a href="manage-users.html"><span class="material-symbols-outlined">badge</span>Users &amp; Members</a>
+                <a href="manage-events.html"><span class="material-symbols-outlined">calendar_today</span>Events &amp; Calendar</a>
+                <a href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+                <a href="announcements.html"><span class="material-symbols-outlined">campaign</span>Announcements</a>
+                <a href="settings.html"><span class="material-symbols-outlined">settings</span>Settings</a>
+            </nav>
+        </div>
+        <div class="pt-3 border-top d-flex flex-column gap-2">
+            <a class="logout-link" href="../auth/login.html"><span class="material-symbols-outlined">logout</span>Logout</a>
+            <div class="surface-low-box px-3 py-2 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+                    <small class="text-secondary fw-semibold">Charter v2.4 Live</small>
+                </div>
+                <span class="material-symbols-outlined text-secondary" style="font-size: 16px;">verified_user</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+                <label class="dashboard-search mb-0">
+                    <span class="material-symbols-outlined">search</span>
+                    <input class="form-control" type="search" placeholder="Search clubs, student IDs, charters...">
+                </label>
+                <div class="d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill border bg-light-subtle">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 18px;">school</span>
+                    <span class="small fw-semibold">St. Jude College of Engineering</span>
+                    <span class="badge badge-primary">Chartered</span>
+                </div>
+            </div>
+            <div class="header-profile">
+                <div class="d-none d-lg-flex align-items-center gap-3 me-2">
+                    <a class="text-decoration-none text-secondary small fw-medium" href="manage-clubs.html">Directory</a>
+                    <a class="text-decoration-none text-secondary small fw-medium" href="reports.html">Resources</a>
+                    <a class="text-decoration-none text-secondary small fw-medium" href="settings.html">Audit Log</a>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex align-items-center gap-1 border" type="button">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">file_download</span>
+                    <span>Export CSV Data</span>
+                </button>
+                <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" href="club-form.html">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    <span>Create Club</span>
+                </a>
+                <button class="icon-button position-relative p-2" type="button" title="Notifications">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+                    <span class="position-absolute top-0 end-0 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <button class="icon-button p-2" type="button" title="Help">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">help_outline</span>
+                </button>
+                <div class="avatar">DV</div>
+                <div class="d-none d-xl-block">
+                    <strong class="d-block small">Dean Vance</strong>
+                    <small>Student Affairs</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Top Governance Breadcrumb & Header Title -->
+            <section class="mb-2">
+                <nav aria-label="Breadcrumb" class="d-flex align-items-center gap-2 small text-secondary mb-2">
+                    <a class="text-decoration-none text-secondary" href="dashboard.html">Campus Governance</a>
+                    <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                    <a class="text-decoration-none text-secondary" href="manage-clubs.html">Manage Clubs</a>
+                    <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                    <span class="fw-semibold text-dark">New Charter</span>
+                </nav>
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Register New Student Organization</h1>
+                        <p class="text-secondary mb-0">Charter a new collegiate club or edit existing organizational charter, departmental sponsorship, and resource allocations.</p>
+                    </div>
+                    <span class="semester-badge d-inline-flex align-items-center gap-2 fw-semibold">
+                        <span class="status-dot me-0"></span>
+                        Academic Term: Fall 2025 – Spring 2026
+                    </span>
+                </div>
+            </section>
+
+            <!-- Dual Column Layout: Form Left (8 cols) & Governance Sidebar Right (4 cols) -->
+            <div class="row g-4 align-items-start">
+                <!-- LEFT MAIN COLUMN: Comprehensive Multi-Section Club Charter Form -->
+                <div class="col-12 col-xl-8">
+                    <form class="d-flex flex-column gap-4">
+                        <!-- Section 1: Basic Club Identification -->
+                        <section class="dashboard-card">
+                            <div class="card-heading mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-box" style="width: 38px; height: 38px;">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">badge</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="h6 fw-semibold mb-0">1. Basic Organization Identification</h2>
+                                        <p class="small text-secondary mb-0">Formal institutional name, categorization, and foundational charter scope.</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">Step 1 of 5</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <!-- Official Name -->
+                                <div class="col-12">
+                                    <label class="form-label small fw-medium d-flex justify-content-between align-items-center" for="club-name">
+                                        <span>Official Organization Name <span class="text-danger">*</span></span>
+                                        <span class="text-secondary fw-normal">Must match constitution</span>
+                                    </label>
+                                    <input class="form-control" id="club-name" type="text" placeholder="e.g. Quantum Computing Student Society" value="Quantum Computing Student Society">
+                                </div>
+
+                                <!-- Charter Identifier (Auto-generated) -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-medium" for="charter-code">
+                                        Charter Identifier <span class="text-secondary fw-normal">(Auto-generated)</span>
+                                    </label>
+                                    <div class="input-icon-wrap">
+                                        <input class="form-control font-monospace bg-light pe-5" id="charter-code" type="text" readonly value="QC-2025-089">
+                                        <span class="badge badge-primary input-icon-right">VERIFIED</span>
+                                    </div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-medium" for="club-category">Category <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="club-category">
+                                        <option selected>Academic &amp; Technology</option>
+                                        <option>Professional Development</option>
+                                        <option>Cultural &amp; International</option>
+                                        <option>Fine Arts &amp; Performance</option>
+                                        <option>Recreational Sports</option>
+                                        <option>Social Good &amp; Community Service</option>
+                                    </select>
+                                </div>
+
+                                <!-- Primary Department / Academic Division -->
+                                <div class="col-12">
+                                    <label class="form-label small fw-medium" for="club-dept">Primary Department / Academic Division <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="club-dept">
+                                        <option selected>School of Computing &amp; Data Sciences</option>
+                                        <option>School of Engineering &amp; Applied Mechanics</option>
+                                        <option>College of Arts and Interdisciplinary Sciences</option>
+                                        <option>School of Business Administration</option>
+                                        <option>Biomedical Sciences &amp; Health Affairs</option>
+                                    </select>
+                                </div>
+
+                                <!-- Short Mission Statement & Abstract -->
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small fw-medium mb-0" for="mission-abstract">Short Mission Statement &amp; Abstract <span class="text-danger">*</span></label>
+                                        <span class="small text-secondary" id="char-count">180 / 300</span>
+                                    </div>
+                                    <textarea class="form-control" id="mission-abstract" maxlength="300" rows="3" placeholder="Provide a concise 1-2 sentence public mission statement for the club directory...">Fostering student exploration in quantum algorithms, qubit hardware architectures, and hybrid quantum-classical computing through collaborative hackathons and peer research cohorts.</textarea>
+                                </div>
+
+                                <!-- Full Charter Bylaws & Purpose -->
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label small fw-medium mb-0" for="charter-bylaws">Full Charter Bylaws &amp; Purpose Document</label>
+                                        <span class="small text-secondary">Markdown &amp; Text formatting supported</span>
+                                    </div>
+                                    <div class="border rounded-3 overflow-hidden">
+                                        <div class="d-flex align-items-center gap-1 p-2 border-bottom bg-light-subtle">
+                                            <button class="rich-toolbar-btn" title="Bold" type="button"><span class="material-symbols-outlined">format_bold</span></button>
+                                            <button class="rich-toolbar-btn" title="Italic" type="button"><span class="material-symbols-outlined">format_italic</span></button>
+                                            <button class="rich-toolbar-btn" title="Underline" type="button"><span class="material-symbols-outlined">format_underlined</span></button>
+                                            <span class="vr mx-1"></span>
+                                            <button class="rich-toolbar-btn" title="List" type="button"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+                                            <button class="rich-toolbar-btn" title="Ordered List" type="button"><span class="material-symbols-outlined">format_list_numbered</span></button>
+                                            <span class="vr mx-1"></span>
+                                            <button class="rich-toolbar-btn" title="Insert Link" type="button"><span class="material-symbols-outlined">link</span></button>
+                                            <button class="rich-toolbar-btn" title="Quote" type="button"><span class="material-symbols-outlined">format_quote</span></button>
+                                        </div>
+                                        <textarea class="form-control border-0 rounded-0 small" id="charter-bylaws" rows="4" placeholder="Paste or draft the complete constitution, officer election rules, and non-exclusion guidelines...">ARTICLE I: NOMENCLATURE &amp; OBJECTIVE
+Section 1.1: The official collegiate delegation shall be recognized as the Quantum Computing Student Society (QCSS).
+Section 1.2: Purpose: Advance undergraduate and postgraduate readiness in next-generation computation paradigms.
+
+ARTICLE II: MEMBERSHIP &amp; ELIGIBILITY
+Section 2.1: Open to all actively enrolled undergraduates and postgraduates across STEM and Humanities without prerequisite exclusion.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 2: Visual Branding & Asset Upload -->
+                        <section class="dashboard-card">
+                            <div class="card-heading mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-box" style="width: 38px; height: 38px;">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">palette</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="h6 fw-semibold mb-0">2. Visual Branding &amp; Digital Identity</h2>
+                                        <p class="small text-secondary mb-0">Official collegiate emblem, primary palette tone, and online portal repository.</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">Step 2 of 5</span>
+                            </div>
+
+                            <div class="row g-3 align-items-start">
+                                <!-- Club Logo / Icon Upload Zone (7 cols) -->
+                                <div class="col-12 col-md-7">
+                                    <label class="form-label small fw-medium">Club Crest / Iconographic Mark</label>
+                                    <div class="surface-low-box p-3 d-flex align-items-center gap-3">
+                                        <div class="crest-preview-box shadow-sm">
+                                            <img alt="Club Crest Mark" src="https://lh3.googleusercontent.com/aida/ALJJyrC8yJ9DFB7dbN3D8IAF6zBhI6Gv_E56zw6BOZ5Ar-ys-VspMtCje9qHSmnRvud1QKfEk6WRA7ArH8KrDaRQhB8ln55dypyVitkv5sm4XDdSUqckpFAj4bqF66t2exa8kIDh3yk_Pz09Mx_1-XpbpPFfCHsjKvU_0qoaJwfmFD-gSP3SIKPqLUuBjZrUMqGxe47FtlWFh7zAR4vBbnnyvLMVjkiKSTMoqm6AdgjRac-7">
+                                            <button class="crest-overlay-btn" title="Replace Crest" type="button">
+                                                <span class="material-symbols-outlined" style="font-size: 22px;">change_circle</span>
+                                            </button>
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                                <span class="small fw-semibold text-truncate">qcss_official_sigil.png</span>
+                                                <span class="badge badge-neutral">1024×1024</span>
+                                            </div>
+                                            <p class="small text-secondary mb-2 text-truncate">Drag and drop vector SVG, PNG, or WEBP (Max 4MB)</p>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <button class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold d-inline-flex align-items-center gap-1" type="button">
+                                                    <span class="material-symbols-outlined" style="font-size: 14px;">upload</span> Replace File
+                                                </button>
+                                                <span class="text-secondary">•</span>
+                                                <button class="btn btn-link btn-sm p-0 text-danger text-decoration-none fw-semibold" type="button">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Primary Brand Theme Color picker (5 cols) -->
+                                <div class="col-12 col-md-5">
+                                    <label class="form-label small fw-medium">Chapter Primary Color</label>
+                                    <div class="surface-low-box p-3 d-flex flex-column gap-2">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="rounded-3 bg-primary shadow-sm" style="width: 32px; height: 32px;"></div>
+                                                <div>
+                                                    <span class="small fw-semibold d-block lh-sm">Institutional Royal</span>
+                                                    <span class="text-secondary font-monospace" style="font-size: 11px;">#2563EB (Default)</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-light btn-sm py-1 px-2 border" type="button">Change</button>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 pt-1">
+                                            <button class="color-swatch-btn active bg-primary" title="Primary Blue" type="button"></button>
+                                            <button class="color-swatch-btn" style="background-color: #0d9488;" title="Teal" type="button"></button>
+                                            <button class="color-swatch-btn" style="background-color: #7c3aed;" title="Violet" type="button"></button>
+                                            <button class="color-swatch-btn" style="background-color: #ea580c;" title="Amber" type="button"></button>
+                                            <button class="color-swatch-btn" style="background-color: #059669;" title="Emerald" type="button"></button>
+                                            <button class="color-swatch-btn" style="background-color: #dc2626;" title="Crimson" type="button"></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Official Chapter Social / Repository Link -->
+                                <div class="col-12">
+                                    <label class="form-label small fw-medium" for="chapter-url">Official Chapter Social / Repository Link</label>
+                                    <div class="input-icon-wrap">
+                                        <span class="material-symbols-outlined input-icon-left">public</span>
+                                        <input class="form-control ps-5" id="chapter-url" type="url" placeholder="https://github.com/organization or university domain" value="https://github.com/stjude-qcss">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 3: Leadership & Sponsorship -->
+                        <section class="dashboard-card">
+                            <div class="card-heading mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-box" style="width: 38px; height: 38px;">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">school</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="h6 fw-semibold mb-0">3. Faculty Leadership &amp; Sponsorship</h2>
+                                        <p class="small text-secondary mb-0">Verified departmental advisor compliance and regulatory endorsement.</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">Step 3 of 5</span>
+                            </div>
+
+                            <div class="d-flex flex-column gap-3">
+                                <!-- Searchable Advisor Input -->
+                                <div>
+                                    <label class="form-label small fw-medium" for="advisor-search">Assigned Faculty Advisor / Coordinator <span class="text-danger">*</span></label>
+                                    <div class="input-icon-wrap">
+                                        <span class="material-symbols-outlined input-icon-left">person_search</span>
+                                        <input class="form-control ps-5 pe-5" id="advisor-search" type="text" placeholder="Search tenured faculty by name or university ID..." value="Prof. Elena Rostova - School of Computing">
+                                        <span class="material-symbols-outlined input-icon-right text-primary" style="font-size: 20px;">check_circle</span>
+                                    </div>
+                                </div>
+
+                                <!-- Verified Advisor Identity Card Pill -->
+                                <div class="surface-low-box p-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar avatar-lg">ER</div>
+                                        <div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="small fw-semibold">Prof. Elena Rostova, Ph.D.</span>
+                                                <span class="badge badge-success">Faculty Verified</span>
+                                            </div>
+                                            <div class="d-flex flex-wrap align-items-center gap-3 text-secondary mt-1" style="font-size: 12px;">
+                                                <span class="d-inline-flex align-items-center gap-1"><span class="material-symbols-outlined" style="font-size: 14px;">location_on</span> Turing Hall Rm 412</span>
+                                                <span class="d-inline-flex align-items-center gap-1"><span class="material-symbols-outlined" style="font-size: 14px;">mail</span> e.rostova@stjude.edu</span>
+                                                <span class="d-inline-flex align-items-center gap-1"><span class="material-symbols-outlined" style="font-size: 14px;">phone</span> +1 (555) 438-9921</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-light btn-sm border" type="button">Change Advisor</button>
+                                </div>
+
+                                <!-- Faculty Consent Checkbox -->
+                                <div class="surface-container-box p-3">
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" id="faculty-consent" type="checkbox" checked>
+                                        <label class="form-check-label small" for="faculty-consent">
+                                            <span class="fw-medium d-block">Faculty advisor has submitted verified digital consent form (DocuSign Envelope ID: #8892-CD-2025).</span>
+                                            <span class="text-secondary" style="font-size: 12px;">Confirms sponsor assumes regulatory oversight and mandatory meeting presence.</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 4: Operational Capacity & Facility Needs -->
+                        <section class="dashboard-card">
+                            <div class="card-heading mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-box" style="width: 38px; height: 38px;">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">domain</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="h6 fw-semibold mb-0">4. Operational Capacity &amp; Facility Allocations</h2>
+                                        <p class="small text-secondary mb-0">Membership metrics, room scheduling, and scheduled campus occupancy.</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">Step 4 of 5</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <!-- Active Membership Capacity -->
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small fw-medium" for="membership-capacity">Est. 1st-Year Active Members <span class="text-danger">*</span></label>
+                                    <div class="input-icon-wrap">
+                                        <span class="material-symbols-outlined input-icon-left">group</span>
+                                        <input class="form-control ps-5" id="membership-capacity" type="number" min="15" max="500" value="50">
+                                    </div>
+                                    <div class="form-text">Minimum charter quorum: 15</div>
+                                </div>
+
+                                <!-- Primary Meeting Cadence -->
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small fw-medium" for="cadence">Primary Meeting Cadence <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="cadence">
+                                        <option selected>Weekly on Wednesdays (5:30 PM)</option>
+                                        <option>Bi-weekly on Thursdays (6:00 PM)</option>
+                                        <option>Monthly General Assembly (Fridays)</option>
+                                        <option>Flexible / Project-Sprint Based</option>
+                                    </select>
+                                    <div class="form-text">Excludes exam blackout weeks</div>
+                                </div>
+
+                                <!-- Designated Campus Facility Allocation -->
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small fw-medium" for="facility-allocation">Designated Facility / Lab <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="facility-allocation">
+                                        <option selected>Computing Lab 102 (Capacity: 60)</option>
+                                        <option>Auditorium South (Capacity: 250)</option>
+                                        <option>Student Center Room 304 (Capacity: 45)</option>
+                                        <option>Engineering Hall Mezzanine B</option>
+                                        <option>Makerspace Foundry Rm 12</option>
+                                    </select>
+                                    <div class="form-text">Auto-reserves registrar slot</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 5: Discretionary Budget Grant Request -->
+                        <section class="dashboard-card">
+                            <div class="card-heading mb-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-box" style="width: 38px; height: 38px;">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">account_balance_wallet</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="h6 fw-semibold mb-0">5. Discretionary Budget Grant Request</h2>
+                                        <p class="small text-secondary mb-0">Initial semester startup fund and campus allocation account.</p>
+                                    </div>
+                                </div>
+                                <span class="badge badge-primary">Step 5 of 5</span>
+                            </div>
+
+                            <div class="row g-3">
+                                <!-- Initial Grant -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-medium" for="budget-grant">Initial Term Budget Grant <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input class="form-control font-monospace" id="budget-grant" type="text" value="3,500.00">
+                                        <span class="input-group-text small">USD</span>
+                                    </div>
+                                    <div class="form-text">Standard Tier-A charter baseline limit: $5,000.00</div>
+                                </div>
+
+                                <!-- Funding Source Account Code -->
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-medium" for="funding-source">Funding Source Account Code <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="funding-source">
+                                        <option selected>Student Life Activities Fund #4029-A</option>
+                                        <option>Engineering STEM Endowment Reserve #1104-E</option>
+                                        <option>Dean of Students Special Initiatives #9030-S</option>
+                                        <option>Inter-Club Council Contingency #2201-C</option>
+                                    </select>
+                                    <div class="form-text">Subledger managed by Campus Bursar</div>
+                                </div>
+                            </div>
+
+                            <!-- Budget breakdown preview note -->
+                            <div class="surface-low-box mt-3 p-3 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                                <div class="d-flex align-items-center gap-2 text-secondary">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 20px;">info</span>
+                                    <span>Subject to midterm audit on November 15, 2025. Unused allocations roll back to Student Life fund.</span>
+                                </div>
+                                <span class="badge badge-primary text-uppercase">Tier-1 Eligible</span>
+                            </div>
+                        </section>
+
+                        <!-- Action Bar / Form Actions -->
+                        <div class="dashboard-card d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <a class="btn btn-outline-secondary" href="manage-clubs.html">Cancel &amp; Discard</a>
+                                <button class="btn btn-light border d-inline-flex align-items-center gap-2" type="button">
+                                    <span class="material-symbols-outlined" style="font-size: 18px;">save</span>
+                                    <span>Save as Draft</span>
+                                </button>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="small text-secondary d-none d-sm-inline">All required charter documents attached</span>
+                                <button class="btn btn-primary d-inline-flex align-items-center gap-2" type="submit">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">verified</span>
+                                    <span>Charter &amp; Register Club</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RIGHT COLUMN: Governance Sidebar (4 cols) -->
+                <div class="col-12 col-xl-4">
+                    <aside class="d-flex flex-column gap-4 sticky-xl-top" style="top: 88px;">
+                        <!-- Institutional Charter Requirements Checklist -->
+                        <div class="dashboard-card d-flex flex-column gap-3">
+                            <div class="card-heading">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 22px;">checklist_rtl</span>
+                                    <h3 class="h6 fw-semibold mb-0">Charter Compliance</h3>
+                                </div>
+                                <span class="badge badge-success">4 / 4 COMPLETE</span>
+                            </div>
+                            <p class="small text-secondary mb-0">
+                                All organizational charters must fulfill baseline Dean of Students governance mandates prior to activation.
+                            </p>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="surface-low-box p-3 d-flex align-items-start gap-2">
+                                    <span class="material-symbols-outlined text-success flex-shrink-0" style="font-size: 20px;">check_circle</span>
+                                    <div>
+                                        <span class="small fw-semibold d-block">Faculty Advisor Endorsement</span>
+                                        <span class="text-secondary" style="font-size: 12px;">Signed consent submitted by Prof. Elena Rostova.</span>
+                                    </div>
+                                </div>
+                                <div class="surface-low-box p-3 d-flex align-items-start gap-2">
+                                    <span class="material-symbols-outlined text-success flex-shrink-0" style="font-size: 20px;">check_circle</span>
+                                    <div>
+                                        <span class="small fw-semibold d-block">Minimum 15 Founding Signatures</span>
+                                        <span class="text-secondary" style="font-size: 12px;">50 student IDs recorded via digital portal petition.</span>
+                                    </div>
+                                </div>
+                                <div class="surface-low-box p-3 d-flex align-items-start gap-2">
+                                    <span class="material-symbols-outlined text-success flex-shrink-0" style="font-size: 20px;">check_circle</span>
+                                    <div>
+                                        <span class="small fw-semibold d-block">Non-Discrimination Policy</span>
+                                        <span class="text-secondary" style="font-size: 12px;">Full alignment with Section 4-B equal access bylaws.</span>
+                                    </div>
+                                </div>
+                                <div class="surface-low-box p-3 d-flex align-items-start gap-2">
+                                    <span class="material-symbols-outlined text-success flex-shrink-0" style="font-size: 20px;">check_circle</span>
+                                    <div>
+                                        <span class="small fw-semibold d-block">Safety &amp; Liability Briefing</span>
+                                        <span class="text-secondary" style="font-size: 12px;">Completed for computing laboratory equipment.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between small text-secondary mb-1">
+                                    <span>Pre-charter readiness</span>
+                                    <strong class="text-dark">100%</strong>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Tip / Help box for Admin -->
+                        <div class="dashboard-card surface-low-box d-flex align-items-start gap-3">
+                            <div class="icon-box flex-shrink-0" style="width: 36px; height: 36px;">
+                                <span class="material-symbols-outlined" style="font-size: 20px;">lightbulb</span>
+                            </div>
+                            <div>
+                                <span class="small fw-semibold d-block mb-1">Admin Next Step: Leader Assignment</span>
+                                <p class="small text-secondary mb-0">
+                                    Note: Assigning a student Club Leader is handled via the separate <a class="fw-semibold text-decoration-none" href="assign-leader.html">Assign Leader</a> governance interface once the charter is approved. This ensures officer tenure dates synchronize with registrar records.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Charter Policy Reference Summary Box -->
+                        <div class="dashboard-card d-flex flex-column gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-secondary" style="font-size: 20px;">gavel</span>
+                                <h3 class="h6 fw-semibold mb-0">Policy Framework</h3>
+                            </div>
+                            <div class="surface-low-box p-3">
+                                <span class="small fw-semibold d-block mb-1">Title IX &amp; University Student Senate Bylaw #14-B</span>
+                                <p class="text-secondary mb-0" style="font-size: 12px;">
+                                    Governs organizational financial audit cycles, faculty oversight liabilities, and campus room reservation privileges.
+                                </p>
+                            </div>
+                            <a class="surface-container-box p-3 d-flex align-items-center justify-content-between text-decoration-none text-reset" href="#">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <span class="material-symbols-outlined text-danger" style="font-size: 22px;">picture_as_pdf</span>
+                                    <div class="text-truncate">
+                                        <span class="small fw-medium d-block text-truncate">2025_Charter_Bylaws.pdf</span>
+                                        <span class="text-secondary" style="font-size: 11px;">2.4 MB • Official Governance Guide</span>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-secondary" style="font-size: 18px;">download</span>
+                            </a>
+                        </div>
+
+                        <!-- Live Charter Audit Trail Metadata -->
+                        <div class="px-1 d-flex align-items-center justify-content-between small text-secondary">
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">lock</span> Encrypted SSL Entry
+                            </span>
+                            <span>Audit Ref: #GOV-9082-TX</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

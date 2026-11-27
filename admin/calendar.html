@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="shell-type" content="web_dashboard">
+    <title>Campus Calendar | CampusOS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .calendar-scroll-wrap {
+            overflow-x: auto;
+        }
+        .calendar-header-grid,
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(110px, 1fr));
+        }
+        .calendar-header-grid {
+            background: var(--surface-low);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+        .calendar-grid {
+            gap: 1px;
+            background: var(--border);
+        }
+        .calendar-day-cell {
+            min-height: 118px;
+            background: #ffffff;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.15s ease;
+            cursor: pointer;
+        }
+        .calendar-day-cell:hover {
+            background: var(--surface-low);
+        }
+        .calendar-cell-muted {
+            opacity: 0.55;
+            cursor: default;
+        }
+        .calendar-cell-muted:hover {
+            background: #ffffff;
+        }
+        .calendar-cell-soft {
+            opacity: 0.72;
+        }
+        .calendar-cell-blackout {
+            background: #eef4ff;
+            cursor: default;
+        }
+        .calendar-cell-blackout:hover {
+            background: #eef4ff;
+        }
+        .calendar-cell-blackout-start {
+            border-left: 3px solid #dc2626;
+        }
+        .calendar-cell-blackout-end {
+            border-right: 3px solid #dc2626;
+        }
+        .calendar-cell-selected {
+            background: var(--surface-low) !important;
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+        .calendar-day-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .calendar-event-chip {
+            padding: 3px 6px;
+            border-radius: 6px;
+            background: var(--surface-container);
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            overflow: hidden;
+        }
+        .calendar-event-chip.chip-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .calendar-event-chip.chip-purple {
+            background: #7e22ce;
+            color: #ffffff;
+        }
+        .calendar-event-chip.chip-purple-soft {
+            background: #f3e8ff;
+            color: #581c87;
+        }
+        .calendar-event-chip.chip-warning {
+            background: #fef3c7;
+            color: #78350f;
+        }
+        .calendar-event-chip.chip-success {
+            background: #dcfce7;
+            color: #14532d;
+        }
+        .calendar-event-chip.chip-danger {
+            background: #ffe4e6;
+            color: #881337;
+        }
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .dot-sm {
+            width: 6px;
+            height: 6px;
+        }
+        .dot-primary { background: var(--primary); }
+        .dot-purple { background: #9333ea; }
+        .dot-success { background: #16a34a; }
+        .dot-warning { background: #f59e0b; }
+        .dot-danger { background: #e11d48; }
+        .calendar-meta-text {
+            font-size: 10px;
+            color: var(--muted);
+        }
+        .view-switcher {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 4px;
+            background: var(--surface-low);
+            border-radius: var(--radius-sm);
+        }
+        .view-switcher .btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            border: 0;
+        }
+        .view-switcher .btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-pill {
+            border-radius: var(--radius-pill);
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--surface-low);
+            color: var(--text);
+        }
+        .filter-pill.active {
+            background: #213145;
+            color: #ffffff;
+            border-color: #213145;
+        }
+        .inspector-banner {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .inspector-banner::after {
+            content: "";
+            position: absolute;
+            right: -24px;
+            bottom: -24px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
+        .safety-card {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            color: #064e3b;
+        }
+        .badge-purple {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+        .fs-11 { font-size: 11px; }
+        .fs-12 { font-size: 12px; }
+        .fs-14 { font-size: 14px; }
+        .fs-16 { font-size: 16px; }
+        .fs-18 { font-size: 18px; }
+        .fs-20 { font-size: 20px; }
+        .fs-24 { font-size: 24px; }
+    </style>
+    <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <div>
+            <a class="brand sidebar-brand d-flex align-items-center gap-2 text-decoration-none" href="../index.html">
+                <span class="brand-mark"><span class="material-symbols-outlined fs-20" data-icon="shield">shield</span></span>
+                <span>CampusOS<small>Student Affairs Portal</small></span>
+            </a>
+            <div class="sidebar-action">
+                <a class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2" href="club-form.html">
+                    <span class="material-symbols-outlined fs-18" data-icon="add_circle">add_circle</span>
+                    <span>New Request</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+                <a href="dashboard.html"><span class="material-symbols-outlined fs-20" data-icon="dashboard">dashboard</span>Dashboard</a>
+                <a href="manage-clubs.html"><span class="material-symbols-outlined fs-20" data-icon="groups">groups</span>Clubs &amp; Organizations</a>
+                <a href="manage-users.html"><span class="material-symbols-outlined fs-20" data-icon="badge">badge</span>Users &amp; Members</a>
+                <a href="manage-events.html"><span class="material-symbols-outlined fs-20" data-icon="event">event</span>Events &amp; Approvals</a>
+                <a class="active" href="calendar.html"><span class="material-symbols-outlined fs-20" data-icon="calendar_today">calendar_today</span>Master Calendar</a>
+                <a href="reports.html"><span class="material-symbols-outlined fs-20" data-icon="analytics">analytics</span>Reports</a>
+                <a href="announcements.html"><span class="material-symbols-outlined fs-20" data-icon="campaign">campaign</span>Announcements</a>
+                <a href="settings.html"><span class="material-symbols-outlined fs-20" data-icon="settings">settings</span>Settings</a>
+            </nav>
+        </div>
+        <div class="pt-3 border-top d-flex flex-column gap-2">
+            <div class="px-2 py-2 rounded bg-light-subtle d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="dot-indicator dot-success"></span>
+                    <span class="fs-11 fw-semibold text-secondary">Charter v2.4 Live</span>
+                </div>
+                <span class="material-symbols-outlined fs-16 text-secondary" data-icon="verified_user">verified_user</span>
+            </div>
+            <a class="logout-link" href="../auth/login.html"><span class="material-symbols-outlined fs-20" data-icon="logout">logout</span>Logout</a>
+        </div>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+                <label class="dashboard-search mb-0">
+                    <span class="material-symbols-outlined fs-18" data-icon="search">search</span>
+                    <input class="form-control" type="search" placeholder="Search clubs, student IDs, charters...">
+                </label>
+                <div class="d-none d-xl-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill border bg-light-subtle">
+                    <span class="material-symbols-outlined text-primary fs-18" data-icon="school">school</span>
+                    <span class="fs-12 fw-semibold">St. Jude College of Engineering</span>
+                    <span class="badge badge-primary">Chartered</span>
+                </div>
+            </div>
+            <div class="header-profile">
+                <div class="d-none d-lg-flex align-items-center gap-3 me-2">
+                    <a class="text-decoration-none text-secondary fs-12 fw-medium" href="manage-clubs.html">Directory</a>
+                    <a class="text-decoration-none text-secondary fs-12 fw-medium" href="reports.html">Resources</a>
+                    <a class="text-decoration-none text-secondary fs-12 fw-medium" href="settings.html">Audit Log</a>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex align-items-center gap-1 border" type="button">
+                    <span class="material-symbols-outlined fs-18" data-icon="file_download">file_download</span>
+                    <span>Export CSV Data</span>
+                </button>
+                <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" href="club-form.html">
+                    <span class="material-symbols-outlined fs-18" data-icon="add">add</span>
+                    <span>Create Club</span>
+                </a>
+                <button class="icon-button position-relative p-2" type="button" title="Notifications">
+                    <span class="material-symbols-outlined fs-20" data-icon="notifications">notifications</span>
+                    <span class="position-absolute top-0 end-0 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <button class="icon-button p-2" type="button" title="Help">
+                    <span class="material-symbols-outlined fs-20" data-icon="help_outline">help_outline</span>
+                </button>
+                <div class="avatar">DV</div>
+                <div class="d-none d-xl-block">
+                    <strong>Dean Vance</strong>
+                    <small>Student Affairs</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Breadcrumbs & Institutional Context Header -->
+            <section class="d-flex flex-column gap-2">
+                <div class="d-flex align-items-center gap-2 text-uppercase fs-11 fw-semibold text-secondary flex-wrap">
+                    <span>Campus Governance</span>
+                    <span class="material-symbols-outlined fs-14">chevron_right</span>
+                    <span class="text-primary">Master Calendar &amp; Facility Allocations</span>
+                    <span class="semester-badge ms-1 font-monospace">AY 2025-2026 Q2</span>
+                </div>
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Campus Master Events Calendar &amp; Scheduling</h1>
+                        <p class="text-secondary mb-0">University-wide scheduling matrix across all academic departments, auditoriums, engineering labs, and club student centers.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button class="btn btn-light border btn-sm d-inline-flex align-items-center gap-1" type="button">
+                            <span class="material-symbols-outlined fs-18 text-primary" data-icon="sync">sync</span>
+                            <span>Sync SIS / Registrar</span>
+                        </button>
+                        <button class="btn btn-light border btn-sm d-inline-flex align-items-center gap-1" type="button">
+                            <span class="material-symbols-outlined fs-18 text-secondary" data-icon="file_download">file_download</span>
+                            <span>Export ICS/PDF</span>
+                        </button>
+                        <button class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" type="button">
+                            <span class="material-symbols-outlined fs-18" data-icon="add_circle">add_circle</span>
+                            <span>+ Reserve Facility / Event</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Metrics & Status Ticker -->
+            <section class="metric-grid">
+                <article class="metric-card flex-row align-items-center justify-content-between">
+                    <div class="d-flex flex-column">
+                        <span>Scheduled Events (Dec)</span>
+                        <strong>142</strong>
+                        <small class="d-inline-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined fs-14">trending_up</span> +18% vs November
+                        </small>
+                    </div>
+                    <div class="icon-box">
+                        <span class="material-symbols-outlined fs-24">event_available</span>
+                    </div>
+                </article>
+                <article class="metric-card flex-row align-items-center justify-content-between">
+                    <div class="d-flex flex-column">
+                        <span>Lab &amp; Hall Occupancy</span>
+                        <strong>84.2%</strong>
+                        <small class="text-secondary">38 allocated venues</small>
+                    </div>
+                    <div class="icon-box">
+                        <span class="material-symbols-outlined fs-24">meeting_room</span>
+                    </div>
+                </article>
+                <article class="metric-card flex-row align-items-center justify-content-between">
+                    <div class="d-flex flex-column">
+                        <span>Facility Conflicts</span>
+                        <div class="d-flex align-items-center gap-2 my-1">
+                            <strong class="m-0 text-success">0</strong>
+                            <span class="badge badge-success">Resolved</span>
+                        </div>
+                        <small class="text-secondary">Matrix auto-arbitrated</small>
+                    </div>
+                    <div class="icon-box bg-success-subtle text-success">
+                        <span class="material-symbols-outlined fs-24">verified</span>
+                    </div>
+                </article>
+                <article class="metric-card flex-row align-items-center justify-content-between">
+                    <div class="d-flex flex-column">
+                        <span>Pending Charters / Audits</span>
+                        <strong class="text-warning">7</strong>
+                        <small class="text-warning">Dec 4 cut-off deadline</small>
+                    </div>
+                    <div class="icon-box bg-warning-subtle text-warning">
+                        <span class="material-symbols-outlined fs-24">pending_actions</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Master Controls: View Selector & Month Navigation -->
+            <section class="dashboard-card p-3 d-flex flex-column flex-xl-row align-items-center justify-content-between gap-3">
+                <div class="view-switcher">
+                    <button class="btn active d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-16">calendar_view_month</span>
+                        <span>Month</span>
+                    </button>
+                    <button class="btn text-secondary d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-16">calendar_view_week</span>
+                        <span>Week</span>
+                    </button>
+                    <button class="btn text-secondary d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-16">calendar_view_day</span>
+                        <span>Day</span>
+                    </button>
+                    <button class="btn text-secondary d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-16">view_timeline</span>
+                        <span>Agenda Matrix</span>
+                    </button>
+                    <button class="btn text-secondary d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-16">grid_view</span>
+                        <span>Room Grid</span>
+                    </button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-light btn-sm border p-1" type="button" title="Previous Month">
+                        <span class="material-symbols-outlined fs-20">chevron_left</span>
+                    </button>
+                    <div class="d-flex align-items-baseline gap-2 px-2">
+                        <span class="h5 fw-bold mb-0">December 2025</span>
+                        <span class="fs-11 text-secondary">Fall Term W14</span>
+                    </div>
+                    <button class="btn btn-light btn-sm border p-1" type="button" title="Next Month">
+                        <span class="material-symbols-outlined fs-20">chevron_right</span>
+                    </button>
+                    <button class="btn btn-light btn-sm border ms-2" type="button">Today</button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+                    <span class="fs-11 text-secondary fw-semibold">Filter:</span>
+                    <button class="filter-pill active" type="button">All Venues</button>
+                    <button class="filter-pill" type="button">Computing &amp; AI Labs</button>
+                    <button class="filter-pill" type="button">Auditoriums &amp; Atriums</button>
+                    <button class="filter-pill" type="button">General Classrooms</button>
+                    <span class="badge badge-success d-inline-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-sm dot-success"></span>
+                        <span>Conflicts (0)</span>
+                    </span>
+                </div>
+            </section>
+
+            <!-- Legend Bar -->
+            <section class="dashboard-card py-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2 fs-12">
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <span class="fw-semibold text-secondary text-uppercase fs-11">Classification:</span>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-primary"></span>
+                        <span>Academic Workshops &amp; Masterclasses</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-purple"></span>
+                        <span>Hackathons &amp; Competitions</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-success"></span>
+                        <span>General Club Meetings &amp; Elections</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-warning"></span>
+                        <span>OSA Institutional Deadlines</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <span class="dot-indicator dot-danger"></span>
+                        <span>Maintenance / Blackout Dates</span>
+                    </div>
+                </div>
+                <div class="text-secondary d-flex align-items-center gap-1 font-monospace fs-11">
+                    <span class="material-symbols-outlined fs-14">lock_clock</span>
+                    <span>Auto-locking active 24h prior to reservation</span>
+                </div>
+            </section>
+
+            <!-- MAIN 2-COLUMN MATRIX WORKSPACE -->
+            <div class="row g-4 align-items-start">
+                <!-- LEFT 70%: Master Monthly Calendar Grid -->
+                <div class="col-12 col-lg-8">
+                    <div class="dashboard-card p-0 overflow-hidden">
+                        <div class="calendar-scroll-wrap">
+                            <div class="calendar-header-grid text-center py-2">
+                                <div class="text-danger">Sun</div>
+                                <div>Mon</div>
+                                <div>Tue</div>
+                                <div>Wed</div>
+                                <div>Thu</div>
+                                <div>Fri</div>
+                                <div>Sat</div>
+                            </div>
+
+                            <div class="calendar-grid">
+                                <!-- Row 1: Nov 30 to Dec 6 -->
+                                <div class="calendar-day-cell calendar-cell-muted">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-11 fw-semibold text-secondary">30</span>
+                                        <span class="calendar-meta-text">Nov</span>
+                                    </div>
+                                    <div class="calendar-meta-text fst-italic">Campus Quiet Period</div>
+                                </div>
+
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">1</span>
+                                        <span class="dot-indicator dot-sm dot-success"></span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip" title="Robotics R&amp;D Sync (Lab 108)">
+                                            <span class="dot-indicator dot-sm dot-success"></span>
+                                            <span class="text-truncate">Robotics R&amp;D Sync (Lab 108)</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">2:00 PM • 18 RSVPs</div>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-day-cell calendar-cell-selected">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <span class="calendar-day-badge">2</span>
+                                            <span class="fs-11 fw-semibold text-primary text-uppercase">Selected</span>
+                                        </div>
+                                        <span class="fs-11 text-primary font-monospace fw-bold">4 slots</span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip chip-primary justify-content-between" title="Hands-on GenAI Workshop (Lab 102 - 5:30 PM)">
+                                            <span class="text-truncate fw-semibold">GenAI Workshop (Lab 102)</span>
+                                            <span class="font-monospace fs-11">5:30P</span>
+                                        </div>
+                                        <div class="calendar-event-chip">
+                                            <span class="dot-indicator dot-sm dot-primary"></span>
+                                            <span class="text-truncate">CS Capstone Sync</span>
+                                        </div>
+                                        <div class="fs-11 text-primary fw-medium ps-1 d-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-14">visibility</span>
+                                            <span>Active in Inspector</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">3</span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip" title="UI/UX Design Jam (Art Hall 12)">
+                                            <span class="dot-indicator dot-sm dot-primary"></span>
+                                            <span class="text-truncate">UI/UX Design Jam (Art Hall 12)</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">3:30 PM • 32 pax</div>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">4</span>
+                                        <span class="badge badge-warning py-0 px-1 fs-11">Priority</span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip chip-warning">
+                                            <span class="material-symbols-outlined fs-14 text-warning">warning</span>
+                                            <span class="text-truncate fw-semibold">Deadline: Charter Renewals</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">11:59 PM Final Cut</div>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">5</span>
+                                        <span class="dot-indicator dot-purple"></span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip chip-purple justify-content-between" title="AI Hackathon Day 1 (Auditorium South)">
+                                            <span class="text-truncate fw-semibold">AI Hackathon Day 1</span>
+                                            <span class="font-monospace fs-11">18:00</span>
+                                        </div>
+                                        <div class="calendar-meta-text fw-medium ps-1 text-truncate">Auditorium South (All Day)</div>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">6</span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 mt-1">
+                                        <div class="calendar-event-chip chip-purple-soft">
+                                            <span class="dot-indicator dot-sm dot-purple"></span>
+                                            <span class="text-truncate">AI Hackathon Day 2</span>
+                                        </div>
+                                        <div class="calendar-event-chip">
+                                            <span class="dot-indicator dot-sm dot-primary"></span>
+                                            <span class="text-truncate">Cyber Range CTF (Sandbox 201)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Dec 7 to Dec 13 -->
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold text-danger">7</span>
+                                    <span class="calendar-meta-text fst-italic">Campus Services Off</span>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">8</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Biotech Seminar (Hall B)</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">9</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Algorithms Study Circle</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">10</span>
+                                        <span class="dot-indicator dot-success"></span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1">
+                                        <div class="calendar-event-chip chip-success">
+                                            <span class="material-symbols-outlined fs-14">groups</span>
+                                            <span class="text-truncate fw-semibold">ACM General Body Meeting</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">Turing Hall • 6:00 PM</div>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">11</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Dean's Honor Council Sync</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">12</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Solar Car Chassis Review</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">13</span>
+                                    <div class="calendar-meta-text font-monospace">Open Study Hours</div>
+                                </div>
+
+                                <!-- Row 3: Dec 14 to Dec 20 -->
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold text-danger">14</span>
+                                    <span class="calendar-meta-text">Quiet Hours</span>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">15</span>
+                                        <span class="dot-indicator dot-sm dot-primary"></span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1">
+                                        <div class="calendar-event-chip">
+                                            <span class="dot-indicator dot-sm dot-primary"></span>
+                                            <span class="text-truncate">AWS Cloud Foundations</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">Engineering Lab 4</div>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">16</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Student Senate Plenary</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">17</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Women in STEM Networking</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold">18</span>
+                                        <span class="dot-indicator dot-sm dot-primary"></span>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1">
+                                        <div class="calendar-event-chip">
+                                            <span class="dot-indicator dot-sm dot-primary"></span>
+                                            <span class="text-truncate">Robotics Autonomous Rover Demo</span>
+                                        </div>
+                                        <div class="calendar-meta-text font-monospace ps-1">Atrium Courtyard • 3 PM</div>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">19</span>
+                                    <div class="calendar-event-chip">
+                                        <span class="text-truncate">Final Term Project Exhibits</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold">20</span>
+                                    <div class="calendar-meta-text font-monospace">Dorm Checkout Starts</div>
+                                </div>
+
+                                <!-- Row 4: Dec 21 to Dec 27 (Winter Recess Blackout Cells Dec 22-25) -->
+                                <div class="calendar-day-cell">
+                                    <span class="fs-12 fw-semibold text-danger">21</span>
+                                    <span class="calendar-meta-text font-monospace">Facility Lockups</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-blackout calendar-cell-blackout-start">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold text-secondary">22</span>
+                                        <span class="material-symbols-outlined fs-14 text-danger">lock</span>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span class="calendar-event-chip chip-danger fw-semibold">Winter Recess</span>
+                                        <span class="calendar-meta-text mt-1">Facilities Blackout</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-blackout">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold text-secondary">23</span>
+                                        <span class="material-symbols-outlined fs-14 text-danger">lock</span>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span class="calendar-event-chip chip-danger fw-semibold">Campus Closed</span>
+                                        <span class="calendar-meta-text mt-1">HVAC Setback Mode</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-blackout">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold text-secondary">24</span>
+                                        <span class="material-symbols-outlined fs-14 text-danger">lock</span>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span class="calendar-event-chip chip-danger fw-semibold">Campus Closed</span>
+                                        <span class="calendar-meta-text mt-1">Holiday Observed</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-blackout calendar-cell-blackout-end">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-12 fw-semibold text-secondary">25</span>
+                                        <span class="material-symbols-outlined fs-14 text-danger">lock</span>
+                                    </div>
+                                    <div class="d-flex flex-column">
+                                        <span class="calendar-event-chip chip-danger fw-semibold">Winter Recess</span>
+                                        <span class="calendar-meta-text mt-1">All Buildings Secure</span>
+                                    </div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold">26</span>
+                                    <span class="calendar-meta-text font-monospace">Skeleton Staff</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold">27</span>
+                                    <span class="calendar-meta-text font-monospace">Skeleton Staff</span>
+                                </div>
+
+                                <!-- Row 5: Dec 28 to Jan 3 (Jan overflow) -->
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold text-danger">28</span>
+                                    <span class="calendar-meta-text font-monospace">Skeleton Staff</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold">29</span>
+                                    <span class="calendar-meta-text font-monospace">Admin Office Open</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold">30</span>
+                                    <span class="calendar-meta-text font-monospace">Admin Office Open</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-soft">
+                                    <span class="fs-12 fw-semibold">31</span>
+                                    <span class="calendar-meta-text font-monospace">New Year's Eve</span>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-muted">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-11 fw-semibold text-secondary">1</span>
+                                        <span class="calendar-meta-text">Jan 2026</span>
+                                    </div>
+                                    <div class="calendar-meta-text fst-italic">Campus Closed</div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-muted">
+                                    <span class="fs-11 fw-semibold text-secondary">2</span>
+                                    <div class="calendar-meta-text">Winter Intersession</div>
+                                </div>
+                                <div class="calendar-day-cell calendar-cell-muted">
+                                    <span class="fs-11 fw-semibold text-secondary">3</span>
+                                    <div class="calendar-meta-text">Winter Intersession</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Table Footer Bar -->
+                        <div class="bg-light-subtle px-3 py-2 border-top d-flex align-items-center justify-content-between flex-wrap gap-2 fs-12 text-secondary">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined fs-16 text-primary">info</span>
+                                <span>Showing month view with 31 calendar slots. Drag &amp; drop reschedule enabled for administrators.</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="font-monospace">Timezone: UTC-5 (Eastern Standard Time)</span>
+                                <button class="btn btn-link btn-sm p-0 text-decoration-underline" type="button">Configure Alerts</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT 30%: Facility Schedule & Venue Inspector -->
+                <div class="col-12 col-lg-4 d-flex flex-column gap-3">
+                    <!-- Inspector Active Date Header Banner -->
+                    <div class="inspector-banner shadow-sm d-flex flex-column gap-2">
+                        <div class="d-flex align-items-center justify-content-between position-relative">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined fs-20">calendar_today</span>
+                                <span class="fs-11 text-uppercase fw-semibold">Facility Inspector</span>
+                            </div>
+                            <span class="badge bg-white bg-opacity-25 text-white">Dec 02</span>
+                        </div>
+                        <h2 class="h5 fw-bold mb-0 position-relative">Tuesday, December 2, 2025</h2>
+                        <div class="d-flex align-items-center gap-3 fs-12 position-relative">
+                            <span class="d-inline-flex align-items-center gap-1"><span class="dot-indicator dot-success"></span> 4 Events Booked</span>
+                            <span class="d-inline-flex align-items-center gap-1"><span class="dot-indicator bg-white"></span> 3 Facilities in Use</span>
+                        </div>
+                    </div>
+
+                    <!-- Conflict Analysis & Safety Card -->
+                    <div class="safety-card shadow-sm d-flex flex-column gap-2">
+                        <div class="d-flex align-items-start gap-2">
+                            <span class="material-symbols-outlined text-success fs-24">verified_user</span>
+                            <div>
+                                <h3 class="fs-14 fw-bold mb-1">Zero Facility Conflicts Detected</h3>
+                                <p class="fs-12 mb-0">Automated spatial clearance verified against double-booking, custodial buffers, and HVAC runtimes.</p>
+                            </div>
+                        </div>
+                        <div class="pt-2 mt-1 border-top border-success-subtle d-flex align-items-center justify-content-between fs-12">
+                            <span class="fw-medium">Next Blackout Period:</span>
+                            <span class="fw-bold">Dec 22 – Jan 2 (Winter Recess)</span>
+                        </div>
+                    </div>
+
+                    <!-- Venue 1: Computing Center Lab 102 -->
+                    <div class="dashboard-card d-flex flex-column gap-2">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <div>
+                                <span class="fs-11 text-primary fw-bold text-uppercase">Venue 1 • Computing Center</span>
+                                <h4 class="h6 fw-bold mb-0">Lab 102 (Advanced AI Suite)</h4>
+                            </div>
+                            <span class="badge badge-success">Confirmed</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-subtle border d-flex flex-column gap-1">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span class="fs-12 fw-bold text-truncate">Hands-on GenAI with LangChain &amp; RAG</span>
+                                <span class="fs-11 font-monospace text-primary fw-bold text-nowrap">5:30P - 7:30P</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 fs-12 text-secondary">
+                                <span class="material-symbols-outlined fs-14">school</span>
+                                <span>Host: AI &amp; Machine Learning Guild</span>
+                            </div>
+                            <div class="mt-1">
+                                <div class="d-flex justify-content-between fs-11 text-secondary mb-1">
+                                    <span>Capacity: 38 / 40 Seats</span>
+                                    <span class="fw-bold text-warning">95% Full</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center flex-wrap gap-2 fs-11 text-secondary pt-1">
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined fs-14 text-primary">videocam</span> Dual Projectors
+                            </span>
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined fs-14 text-primary">memory</span> HPC Nodes Active
+                            </span>
+                            <span class="d-inline-flex align-items-center gap-1 text-success ms-auto fw-medium">
+                                <span class="material-symbols-outlined fs-14">security</span> Campus Security Notified
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Venue 2: Turing Hall 302 -->
+                    <div class="dashboard-card d-flex flex-column gap-2">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <div>
+                                <span class="fs-11 text-secondary fw-bold text-uppercase">Venue 2 • Academic Quad</span>
+                                <h4 class="h6 fw-bold mb-0">Turing Hall 302</h4>
+                            </div>
+                            <span class="badge badge-neutral">Allocated</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-subtle border d-flex flex-column gap-1">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span class="fs-12 fw-bold text-truncate">ACM CodeSprint Team Practice</span>
+                                <span class="fs-11 font-monospace fw-bold text-nowrap">4:00P - 5:30P</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 fs-12 text-secondary">
+                                <span class="material-symbols-outlined fs-14">code</span>
+                                <span>Host: ACM Student Chapter</span>
+                            </div>
+                            <div class="mt-1">
+                                <div class="d-flex justify-content-between fs-11 text-secondary mb-1">
+                                    <span>Capacity: 24 / 50 Seats</span>
+                                    <span class="fw-medium text-success">48% Reserved</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 48%" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between fs-11 text-secondary pt-1">
+                            <span>Standard AV &amp; Whiteboard Wall</span>
+                            <button class="btn btn-link btn-sm p-0 text-decoration-none d-inline-flex align-items-center gap-1 fs-11 fw-semibold" type="button">
+                                <span>View Roster</span>
+                                <span class="material-symbols-outlined fs-14">open_in_new</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Venue 3: Main Auditorium South -->
+                    <div class="dashboard-card d-flex flex-column gap-2">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <div>
+                                <span class="fs-11 fw-bold text-uppercase" style="color: #7e22ce;">Venue 3 • Performing &amp; Keynote Complex</span>
+                                <h4 class="h6 fw-bold mb-0">Main Auditorium South</h4>
+                            </div>
+                            <span class="badge badge-purple">Rehearsal</span>
+                        </div>
+                        <div class="p-2 rounded bg-light-subtle border d-flex flex-column gap-1">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <span class="fs-12 fw-bold text-truncate">A/V Setup &amp; Rehearsal: AI Hackathon</span>
+                                <span class="fs-11 font-monospace fw-bold text-nowrap" style="color: #6b21a8;">6:00P - 9:00P</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 fs-12 text-secondary">
+                                <span class="material-symbols-outlined fs-14">tune</span>
+                                <span>Sound Engineers &amp; Stage Crew</span>
+                            </div>
+                            <div class="fs-11 text-secondary font-monospace mt-1">
+                                Status: <span class="text-success fw-semibold">Pre-Event Inspection Cleared</span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between fs-11 text-secondary pt-1">
+                            <span class="d-inline-flex align-items-center gap-1 fw-medium" style="color: #581c87;">
+                                <span class="material-symbols-outlined fs-14">stadium</span> 650 Seat Tiered Auditorium
+                            </span>
+                            <span class="font-monospace">Stage B Pass Req.</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action / Reservation Dispatch Panel -->
+                    <div class="dashboard-card d-flex align-items-center justify-content-between gap-2 bg-light-subtle">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary fs-24">add_location_alt</span>
+                            <div class="d-flex flex-column">
+                                <span class="fs-12 fw-bold">Need an Ad-Hoc Room for Dec 2?</span>
+                                <span class="fs-11 text-secondary">14 lecture spaces still unreserved</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm text-nowrap" type="button">Quick Assign</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

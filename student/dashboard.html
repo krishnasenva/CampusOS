@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusOS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script type="module" src="../js/pages/student.js"></script>
+</head>
+<body class="dashboard-body student-page student-dashboard">
+    <div id="studentSidebar"></div>
+
+    <div class="dashboard-shell">
+        <header id="studentHeader"></header>
+
+        <main class="dashboard-main">
+            <section class="welcome-card">
+                <div>
+                    <p class="eyebrow">Student Dashboard</p>
+                    <h1 id="studentWelcomeTitle">Welcome</h1>
+                    <p id="studentWelcomeDetails">Loading your academic profileâ€¦</p>
+                </div>
+                <div class="welcome-actions">
+                    <a class="btn btn-secondary" href="my-clubs.html">Browse Clubs</a>
+                    <a class="btn btn-primary" href="calendar.html">View Calendar</a>
+                </div>
+            </section>
+
+            <section class="metric-grid" aria-label="Student summary">
+                <article class="metric-card"><span>Joined Clubs</span><strong id="studentJoinedClubsCount">â€”</strong><small>Approved memberships</small></article>
+                <article class="metric-card"><span>Upcoming Events</span><strong id="studentUpcomingEventsCount">â€”</strong><small>Eligible published events</small></article>
+                <article class="metric-card"><span>Pending Requests</span><strong id="studentPendingRequestsCount">â€”</strong><small>Awaiting club review</small></article>
+            </section>
+
+            <div class="dashboard-columns">
+                <section class="dashboard-card" aria-labelledby="studentUpcomingHeading">
+                    <div class="card-heading">
+                        <h2 id="studentUpcomingHeading">Upcoming Events</h2>
+                        <a href="../public/events.html">View all events</a>
+                    </div>
+                    <div id="studentUpcomingEvents" aria-live="polite"></div>
+                </section>
+
+                <section class="dashboard-card" aria-labelledby="studentRecommendationsHeading">
+                    <div class="card-heading">
+                        <h2 id="studentRecommendationsHeading">Workshop Recommendations</h2>
+                        <a href="recommendations.html">View all recommendations</a>
+                    </div>
+                    <div id="studentRecommendations" aria-live="polite"></div>
+                </section>
+            </div>
+            <p id="studentDashboardSearchEmpty" class="dashboard-card text-muted" role="status" hidden>No upcoming events or recommendations match your search.</p>
+        </main>
+    </div>
+</body>
+</html>

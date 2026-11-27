@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="shell-type" content="web_dashboard">
+    <title>Assign Club Leader | CampusOS Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .policy-banner {
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-low);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+        }
+        .policy-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 5px;
+            background: var(--primary);
+        }
+        .candidate-list {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .candidate-card {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            cursor: pointer;
+        }
+        .candidate-card:hover {
+            background: var(--surface-low);
+        }
+        .candidate-card.is-selected {
+            background: #e8efff;
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+        .reason-option {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .reason-option:hover {
+            background: var(--surface-low);
+        }
+        .avatar-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .avatar-img-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .dossier-tile {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+        }
+        .icon-sm {
+            font-size: 18px;
+        }
+        .icon-xs {
+            font-size: 15px;
+        }
+    </style>
+    <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <a class="brand sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-dark" href="../index.html">
+            <span class="brand-mark">
+                <span class="material-symbols-outlined icon-sm" data-icon="shield">shield</span>
+            </span>
+            <span>
+                <strong class="d-block">CampusOS</strong>
+                <small>Student Affairs Portal</small>
+            </span>
+        </a>
+
+        <a class="btn btn-primary sidebar-action d-flex align-items-center justify-content-center gap-2" href="club-form.html">
+            <span class="material-symbols-outlined icon-sm" data-icon="add_circle">add_circle</span>
+            <span>Create Club</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+            <a href="dashboard.html">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="active" href="manage-clubs.html" aria-current="page">
+                <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                <span>Clubs &amp; Organizations</span>
+            </a>
+            <a href="manage-users.html">
+                <span class="material-symbols-outlined" data-icon="badge">badge</span>
+                <span>Users &amp; Members</span>
+            </a>
+            <a href="manage-events.html">
+                <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                <span>Events &amp; Calendar</span>
+            </a>
+            <a href="reports.html">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span>Reports</span>
+            </a>
+            <a href="announcements.html">
+                <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                <span>Announcements</span>
+            </a>
+            <a href="settings.html">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="pt-3 border-top">
+            <div class="d-flex align-items-center justify-content-between px-2 py-2 mb-2 rounded bg-light small text-muted">
+                <span class="d-flex align-items-center gap-2">
+                    <span class="status-dot bg-success m-0"></span>
+                    <span>Charter v2.4 Live</span>
+                </span>
+                <span class="material-symbols-outlined icon-xs" data-icon="verified_user">verified_user</span>
+            </div>
+            <a class="logout-link" href="../auth/login.html">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div class="d-flex align-items-center gap-3">
+                <label class="dashboard-search mb-0">
+                    <span class="material-symbols-outlined" data-icon="search">search</span>
+                    <input class="form-control" type="search" placeholder="Search clubs, student IDs, charters...">
+                </label>
+                <div class="d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill border bg-light small">
+                    <span class="material-symbols-outlined text-primary icon-sm" data-icon="school">school</span>
+                    <span class="fw-semibold">St. Jude College of Engineering</span>
+                    <span class="badge badge-primary">Chartered</span>
+                </div>
+            </div>
+
+            <div class="header-profile">
+                <div class="d-none d-lg-flex align-items-center gap-3 me-2 small">
+                    <a class="text-decoration-none text-secondary fw-medium" href="manage-clubs.html">Directory</a>
+                    <a class="text-decoration-none text-secondary fw-medium" href="reports.html">Audit Log</a>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex align-items-center gap-1 border" type="button">
+                    <span class="material-symbols-outlined icon-sm" data-icon="file_download">file_download</span>
+                    <span>Export CSV</span>
+                </button>
+                <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" href="club-form.html">
+                    <span class="material-symbols-outlined icon-sm" data-icon="add">add</span>
+                    <span>Create Club</span>
+                </a>
+                <button class="icon-button position-relative p-1" type="button" title="Notifications" aria-label="Notifications">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <div class="avatar" aria-label="Dean Vance">
+                    <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                </div>
+                <div>
+                    <strong>Dean Vance</strong>
+                    <small>Student Affairs</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Breadcrumb & Page Header -->
+            <section class="d-flex flex-column gap-2">
+                <nav class="d-flex align-items-center gap-2 small text-muted flex-wrap" aria-label="Breadcrumb">
+                    <a class="text-decoration-none text-muted" href="dashboard.html">Campus Governance</a>
+                    <span class="material-symbols-outlined icon-xs">chevron_right</span>
+                    <span class="fw-semibold text-dark">Leadership Assignment</span>
+                    <span class="badge badge-neutral text-uppercase">Bylaw §4.12 Enforcement</span>
+                </nav>
+
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                    <div>
+                        <h1 class="h3 fw-bold mb-1">Assign &amp; Manage Club Leaders</h1>
+                        <p class="text-muted mb-0">
+                            Administrative designation of verified student leaders to executive club seats in accordance with Student Senate bylaws. Only College Admins can grant Club Leader authority.
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <button class="btn btn-outline-secondary btn-sm border d-inline-flex align-items-center gap-1" type="button">
+                            <span class="material-symbols-outlined icon-sm">history</span>
+                            <span>Archived Mandates</span>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm border d-inline-flex align-items-center gap-1" type="button">
+                            <span class="material-symbols-outlined icon-sm">gavel</span>
+                            <span>Senate Bylaws PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Policy Banner -->
+            <section class="policy-banner">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="icon-box flex-shrink-0" style="width: 40px; height: 40px;">
+                        <span class="material-symbols-outlined">policy</span>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 w-100">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap fw-semibold">
+                                <span>Administrative Rule: Delegated Role Escalation</span>
+                                <span class="badge badge-primary">College Admin Exclusive</span>
+                            </div>
+                            <p class="small text-muted mb-0 mt-1">
+                                Students self-register as general members. Only College Admins hold the authority to appoint verified students to Club Leader / Presidential roles after senate audit verification.
+                            </p>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 small text-muted flex-shrink-0">
+                            <span>Compliance cycle: 2025/26 Fall</span>
+                            <span class="material-symbols-outlined text-primary icon-sm">verified</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Master-Detail Content Grid -->
+            <div class="row g-4">
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-5 d-flex flex-column gap-4">
+                    <!-- Card: Club Selector -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <label class="fw-semibold d-flex align-items-center gap-2 mb-0" for="clubSelector">
+                                <span class="material-symbols-outlined text-primary icon-sm">corporate_fare</span>
+                                <span>Select Organization to Configure</span>
+                            </label>
+                            <span class="badge badge-neutral">34 Active Charters</span>
+                        </div>
+
+                        <select id="clubSelector" class="form-select">
+                            <option value="AIML-112" selected>AI &amp; Machine Learning Guild (AIML-112)</option>
+                            <option value="ROBO-204">Autonomous Robotics Society (ROBO-204)</option>
+                            <option value="BIOM-089">Biomedical Engineering Council (BIOM-089)</option>
+                            <option value="WICS-301">Women in Computing &amp; Sciences (WICS-301)</option>
+                            <option value="AERO-119">AeroDesign &amp; Rocketry Club (AERO-119)</option>
+                        </select>
+
+                        <div class="d-flex align-items-center justify-content-between small text-muted">
+                            <span class="d-flex align-items-center gap-2">
+                                <span class="status-dot bg-success m-0"></span>
+                                <span>Charter Status: <strong class="text-dark">Standing Level I</strong></span>
+                            </span>
+                            <a class="text-link small" href="manage-clubs.html">View Roster &amp; Constitution</a>
+                        </div>
+                    </section>
+
+                    <!-- Current Leader Status Card -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <h2 class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary icon-sm">badge</span>
+                                <span>Current Incumbent Status</span>
+                            </h2>
+                            <span class="badge badge-success">Active Charter Term</span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light d-flex flex-column gap-3">
+                            <div class="d-flex align-items-start gap-3">
+                                <img class="avatar-img" data-alt="Official university student ID headshot of Sarah Jenkins, female computer science student wearing a navy blazer with natural university studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6WyyIwHcjq3D54zibQZ0Zr-Laj3vq4Ly0o5TOxQ3jMR_bcihZYfJNAp0J4I4FB_TgO18nBQlDANp__Pa6My2ZDGtvpv_HLybM93JydBjf-l-kjV9kfm9AthIVh9IthTI835eUz2_mf_mX4yVDQVJ3XCi7_KrmeCJ93M0b8T8O1KRx6zI3-UXh7ZQwfTMi22b-CK_uFkJbZIVn1v-sBBdvQKu487i4lSShA2lMprU" alt="Sarah Jenkins">
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <h3 class="h6 fw-bold mb-0 text-truncate">Sarah Jenkins</h3>
+                                        <span class="badge badge-primary flex-shrink-0">President</span>
+                                    </div>
+                                    <p class="small text-muted mb-0">SIS Student ID #81204 • Senior</p>
+                                    <p class="small text-muted mb-0">Appointed: Fall 2024 • Term Ends: Spring 2026</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="bg-white p-2 rounded border">
+                                        <span class="d-block text-uppercase text-muted" style="font-size: 11px;">SIS Validated GPA</span>
+                                        <div class="d-flex align-items-baseline gap-1 mt-1">
+                                            <strong class="fs-6">3.92</strong>
+                                            <small class="text-success fw-semibold">(Dean's List)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-white p-2 rounded border">
+                                        <span class="d-block text-uppercase text-muted" style="font-size: 11px;">Senate Attendance</span>
+                                        <div class="d-flex align-items-baseline gap-1 mt-1">
+                                            <strong class="fs-6">98%</strong>
+                                            <small class="text-muted">24/25 sessions</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="list-row py-2 px-3 rounded bg-light border-0">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-muted icon-sm">shield_person</span>
+                                <div>
+                                    <strong class="d-block small">Alex Morgan</strong>
+                                    <small class="text-muted">Vice President (ID #84920)</small>
+                                </div>
+                            </div>
+                            <span class="badge badge-primary">Primary Successor</span>
+                        </div>
+
+                        <div class="d-flex align-items-start gap-2 p-3 rounded bg-light small">
+                            <span class="material-symbols-outlined text-primary icon-sm flex-shrink-0">verified_user</span>
+                            <p class="mb-0">
+                                <strong>Transition Readiness:</strong> Active Term — Incumbent remains eligible for reappointment, honorary handoff, or planned succession.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- Reassignment Reason Card -->
+                    <section class="dashboard-card d-flex flex-column gap-2">
+                        <label class="fw-semibold d-flex align-items-center gap-2 mb-0">
+                            <span class="material-symbols-outlined text-warning icon-sm">assignment_late</span>
+                            <span>Designation Justification / Reason</span>
+                        </label>
+                        <p class="small text-muted mb-2">
+                            Required for legal charter archiving and registrar record keeping.
+                        </p>
+
+                        <div class="d-flex flex-column gap-2">
+                            <label class="reason-option d-flex align-items-start gap-3 p-2">
+                                <input class="form-check-input mt-1" name="reassign_reason" type="radio" checked>
+                                <div>
+                                    <strong class="d-block small">Regular Term Succession / Election</strong>
+                                    <small class="text-muted">Scheduled turnover verified through general student council vote.</small>
+                                </div>
+                            </label>
+                            <label class="reason-option d-flex align-items-start gap-3 p-2">
+                                <input class="form-check-input mt-1" name="reassign_reason" type="radio">
+                                <div>
+                                    <strong class="d-block small">Academic Leave / Resignation</strong>
+                                    <small class="text-muted">Officer taking off-campus internship, co-op, or personal deferral.</small>
+                                </div>
+                            </label>
+                            <label class="reason-option d-flex align-items-start gap-3 p-2">
+                                <input class="form-check-input mt-1" name="reassign_reason" type="radio">
+                                <div>
+                                    <strong class="d-block small">Disciplinary Action or Senate Recall</strong>
+                                    <small class="text-muted">Administrative removal by Office of Student Conduct or vote of no confidence.</small>
+                                </div>
+                            </label>
+                            <label class="reason-option d-flex align-items-start gap-3 p-2">
+                                <input class="form-check-input mt-1" name="reassign_reason" type="radio">
+                                <div>
+                                    <strong class="d-block small">New Charter Inception</strong>
+                                    <small class="text-muted">Initial founding chair assignment for probationary student club.</small>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="col-lg-7 d-flex flex-column gap-4">
+                    <!-- Candidate Search & Filter Module -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">Select Verified Student Candidate</h2>
+                                <p class="small text-muted mb-0">Vetted through Registrar academic eligibility &amp; Senate ethics registries.</p>
+                            </div>
+                            <span class="badge badge-primary d-inline-flex align-items-center gap-1 align-self-start align-self-sm-auto">
+                                <span class="material-symbols-outlined icon-xs">sync</span>
+                                <span>SIS Live Sync Active</span>
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-column flex-sm-row gap-2">
+                            <div class="input-group flex-grow-1">
+                                <span class="input-group-text bg-light">
+                                    <span class="material-symbols-outlined icon-sm text-muted">search</span>
+                                </span>
+                                <input class="form-control" type="text" placeholder="Search by name, ID #, major, or department..." value="Alex Morgan">
+                            </div>
+                            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                <button class="btn btn-outline-secondary btn-sm border d-inline-flex align-items-center gap-1 h-100" type="button">
+                                    <span class="material-symbols-outlined icon-sm">filter_list</span>
+                                    <span>All Majors</span>
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm border d-inline-flex align-items-center gap-1 h-100" type="button">
+                                    <span class="material-symbols-outlined icon-sm">sort</span>
+                                    <span>GPA Rank</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <label class="d-flex align-items-center gap-2 p-2 rounded bg-light small fw-medium mb-0" style="cursor: pointer;">
+                            <input class="form-check-input mt-0" type="checkbox" checked>
+                            <span>Only Show Eligible Candidates (GPA ≥ 3.0, Good Standing, Senate Certified)</span>
+                        </label>
+
+                        <div class="candidate-list d-flex flex-column gap-2 pe-1">
+                            <!-- Candidate 1: Sarah Jenkins -->
+                            <label class="candidate-card d-flex align-items-center justify-content-between gap-2 p-3 opacity-75">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input class="form-check-input mt-0 flex-shrink-0" name="candidate_select" type="radio">
+                                    <img class="avatar-img-sm" data-alt="Official collegiate profile photo of Sarah Jenkins, senior computer science student with glasses smiling indoors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxHNky4Mm6UNMuKlqRj4mTcZfyErG-UJtxUcWqLEWbnOdB-WC--Cb8_zMQo2lTeJPOsHDobSfE1Zs24P3AZqtZn5TpRbOIcueEVrBPe2VJ-isVqki1r5SsS8QvC6yAtlMAk9hluLh1ObHhFCu6X-0uyLF5rsEQ26F2Zbnd6lOQzQJEKwHsyNFxM1E4JixddUgMEsaS1AOMTLqD4y9_mlgqP0m7XLwfsi6fmrzDcMk" alt="Sarah Jenkins">
+                                    <div class="min-w-0">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                            <strong class="text-truncate">Sarah Jenkins</strong>
+                                            <span class="badge badge-neutral">Current Incumbent</span>
+                                        </div>
+                                        <small class="text-muted d-block text-truncate">Senior • B.S. CS • ID #81204</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <strong class="small">GPA 3.92</strong>
+                                    <span class="badge badge-success">Active Pres.</span>
+                                </div>
+                            </label>
+
+                            <!-- Candidate 2: Alex Morgan (Selected) -->
+                            <label class="candidate-card is-selected d-flex align-items-center justify-content-between gap-2 p-3">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input class="form-check-input mt-0 flex-shrink-0" name="candidate_select" type="radio" checked>
+                                    <img class="avatar-img-sm" data-alt="Professional studio university portrait of Alex Morgan, junior computer engineering student with warm focused expression in campus library." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAgnbvDJcQRpuARduRSPRzwd1ztJ61LZaL5P8ECDqtUoRC-GiL5rtG83kltrZOcRLB-0f-wg-E3JhMsGd_Dt_32jVWFGg2GenkeXcZBCey4PN1DUu-mp8Ft5L62MIzxaO14slAH0rRcWw3k-cgWIRmpy3fX9ui2zlHouYK4PQccAGTHeWnlc0nGQ2hsVaJ26kiPZvb5UzqAIRLuUo-yeMEnKGnprf5l0AbaMUFgAA" alt="Alex Morgan">
+                                    <div class="min-w-0">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                            <strong class="text-primary text-truncate">Alex Morgan</strong>
+                                            <span class="badge badge-primary">Ready for Elevation</span>
+                                        </div>
+                                        <small class="text-muted d-block text-truncate">Junior • B.S. CS • ID #84920</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <strong class="small text-primary">GPA 3.84</strong>
+                                    <span class="badge badge-success">Certified VP</span>
+                                </div>
+                            </label>
+
+                            <!-- Candidate 3: Kevin Zhao -->
+                            <label class="candidate-card d-flex align-items-center justify-content-between gap-2 p-3">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input class="form-check-input mt-0 flex-shrink-0" name="candidate_select" type="radio">
+                                    <img class="avatar-img-sm" data-alt="University roster photo of Kevin Zhao, junior undergraduate male student in dark navy collared shirt against neutral campus background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgTFDrctN8mnxoySH0aAWUf5RoALQl83QG85xAi_UeiJlkcOrq4lcvWDXubwYtgjRgM2Fk6wVzjYKShKnwpFFpFzoQ4NRpv1Gq5r4fDFSLBaX2P_baVQstpA1bB5yZwnLk2xyvbGaEdGzF4chVbg_MQqYSNukLnUtFpT596Eq6_ORhTcxTMu_uMGEIETbpNlYfU1smyTo-O1qlMFFB_u0cGKhtLSFj90mkuKTEWFw" alt="Kevin Zhao">
+                                    <div class="min-w-0">
+                                        <strong class="d-block text-truncate">Kevin Zhao</strong>
+                                        <small class="text-muted d-block text-truncate">Junior • B.S. CS • ID #88391</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <strong class="small">GPA 3.72</strong>
+                                    <span class="badge badge-neutral">Certified Member</span>
+                                </div>
+                            </label>
+
+                            <!-- Candidate 4: Fatima Al-Mansoor -->
+                            <label class="candidate-card d-flex align-items-center justify-content-between gap-2 p-3">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input class="form-check-input mt-0 flex-shrink-0" name="candidate_select" type="radio">
+                                    <img class="avatar-img-sm" data-alt="Academic student identification portrait of Fatima Al-Mansoor, sophomore student wearing headscarf with bright thoughtful expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgg7OpJhO5Brc13m-ErNO3C_rNgLcKHWeZS0kPpYOt112www_Ccg_m6BAGjsYISSrdAnOnC5wGNNpUVVRTXo2pPz1e0PNUnRGWfNElOBd96AJMtE5Tkh7YkzVFzhGS1GiRYJVh-X1MGMcs4yBi1Lu3EDCkOBc5oO_-emAeyJvA9A_jxuTptD4-Mfn4R0rtq7i1ln10aeqCVt6iCL-AeurytKN8_qSBh51r1AIPdhE" alt="Fatima Al-Mansoor">
+                                    <div class="min-w-0">
+                                        <strong class="d-block text-truncate">Fatima Al-Mansoor</strong>
+                                        <small class="text-muted d-block text-truncate">Sophomore • Data Science • ID #90214</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <strong class="small">GPA 3.88</strong>
+                                    <span class="badge badge-neutral">Certified Member</span>
+                                </div>
+                            </label>
+
+                            <!-- Candidate 5: Jordan Taylor -->
+                            <label class="candidate-card d-flex align-items-center justify-content-between gap-2 p-3">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <input class="form-check-input mt-0 flex-shrink-0" name="candidate_select" type="radio">
+                                    <img class="avatar-img-sm" data-alt="College registrar student directory headshot of Jordan Taylor, sophomore student in grey knit sweater with soft studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVypR5n0vUZn9j1gScfe8npSFXubnsh2bFZssFJpvx_PUPnQnMhXdZpA8Kx91QOUUsu0NMgBEci467Kbfk7pPG5cVV0XJ_O1VhaQ5l6Tf1Pb-uMLHbbSUAp9fMJBlJkUyqcKF-wMjk6j6ksMAMiaxP-zP3RBeLE9gVJZi8dHRXWe8nKkRgBicE7wjy_D6Pgkl292-4LJn4H9-_n9jGeZ-t1J5MR1dfCKo3dNpaD2I" alt="Jordan Taylor">
+                                    <div class="min-w-0">
+                                        <strong class="d-block text-truncate">Jordan Taylor</strong>
+                                        <small class="text-muted d-block text-truncate">Sophomore • Data Science • ID #87192</small>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <strong class="small">GPA 3.65</strong>
+                                    <span class="badge badge-neutral">Certified Lead</span>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Candidate Appointment Dossier -->
+                    <section class="dashboard-card d-flex flex-column gap-3">
+                        <div class="card-heading">
+                            <h2 class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary icon-sm">assignment_ind</span>
+                                <span>Candidate Appointment Dossier</span>
+                            </h2>
+                            <span class="badge badge-success">Registrar Verified</span>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <div class="dossier-tile h-100">
+                                    <span class="d-block text-uppercase text-muted" style="font-size: 11px;">Academic Standing</span>
+                                    <strong class="d-block mt-1">Junior (6th Sem)</strong>
+                                    <small class="text-success d-inline-flex align-items-center gap-1 mt-1">
+                                        <span class="material-symbols-outlined icon-xs">check_circle</span> Good Standing
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dossier-tile h-100">
+                                    <span class="d-block text-uppercase text-muted" style="font-size: 11px;">Conduct &amp; Ethics</span>
+                                    <strong class="d-block mt-1">Clean Record</strong>
+                                    <small class="text-success d-inline-flex align-items-center gap-1 mt-1">
+                                        <span class="material-symbols-outlined icon-xs">check_circle</span> No Infractions
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dossier-tile h-100">
+                                    <span class="d-block text-uppercase text-muted" style="font-size: 11px;">Senate Leadership Cert</span>
+                                    <strong class="d-block mt-1">Passed Oct 2024</strong>
+                                    <small class="text-success d-inline-flex align-items-center gap-1 mt-1">
+                                        <span class="material-symbols-outlined icon-xs">check_circle</span> Charter Qualified
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold" for="executiveRole">Executive Role to Grant</label>
+                                <select id="executiveRole" class="form-select">
+                                    <option value="PRESIDENT" selected>Club President / Executive Leader</option>
+                                    <option value="VICE_PRESIDENT">Vice President</option>
+                                    <option value="TREASURER">Treasurer / Finance Director</option>
+                                    <option value="SECRETARY">Secretary / Operations Director</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Effective Academic Term</label>
+                                <div class="form-control bg-light d-flex align-items-center justify-content-between">
+                                    <span class="fw-medium">Fall 2025 – Spring 2026</span>
+                                    <span class="material-symbols-outlined text-muted icon-sm">calendar_month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <label class="form-label small fw-semibold mb-0" for="authNote">Official Admin Authorization Note &amp; Senate Reference</label>
+                                <small class="text-muted">Mandatory Audit Field</small>
+                            </div>
+                            <input id="authNote" class="form-control" type="text" value="Authorized per Student Senate Election Certification minutes #2025-09">
+                        </div>
+
+                        <label class="d-flex align-items-center gap-2 small fw-medium mb-0" style="cursor: pointer;">
+                            <input class="form-check-input mt-0" type="checkbox" checked>
+                            <span>Send official confirmation email and campus portal role elevation notice to student</span>
+                        </label>
+
+                        <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 pt-2">
+                            <button class="btn btn-outline-danger w-100 w-sm-auto d-inline-flex align-items-center justify-content-center gap-2" type="button">
+                                <span class="material-symbols-outlined icon-sm">person_remove</span>
+                                <span>Revoke Current Leader Privileges</span>
+                            </button>
+                            <button class="btn btn-primary w-100 w-sm-auto d-inline-flex align-items-center justify-content-center gap-2" type="button">
+                                <span class="material-symbols-outlined icon-sm">how_to_reg</span>
+                                <span>Confirm &amp; Grant Club Leader Privileges</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Governance Audit Log -->
+            <section class="dashboard-card d-flex flex-column gap-3">
+                <div class="card-heading flex-wrap gap-2">
+                    <h2 class="d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined text-primary icon-sm">history_edu</span>
+                        <span>Recent Leadership Governance Transitions (Audit Log)</span>
+                    </h2>
+                    <div class="d-flex align-items-center gap-2">
+                        <small class="text-muted">Filtered to: St. Jude College of Engineering</small>
+                        <button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1" type="button">
+                            <span>Export Audit Trail</span>
+                            <span class="material-symbols-outlined icon-xs">download</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table admin-table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Timestamp</th>
+                                <th scope="col">Club / Organization</th>
+                                <th scope="col">Role Escalated</th>
+                                <th scope="col">Previous Leader</th>
+                                <th scope="col">Appointed Leader</th>
+                                <th scope="col">Authorization Source</th>
+                                <th scope="col">Admin Sign-off</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-monospace small text-muted">2025-05-18 14:22</td>
+                                <td class="fw-medium">Robotics Guild (ROBO-204)</td>
+                                <td><span class="badge badge-primary">President</span></td>
+                                <td class="text-muted">David K. (#77412)</td>
+                                <td class="fw-semibold text-primary">Mei-Ling Zhou (#82019)</td>
+                                <td class="text-muted">Senate Minute #2025-04</td>
+                                <td>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <span class="material-symbols-outlined text-primary icon-xs">verified</span> Dean Vance
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-monospace small text-muted">2025-05-12 09:15</td>
+                                <td class="fw-medium">Biomedical Engineering Council</td>
+                                <td><span class="badge badge-neutral">Vice President</span></td>
+                                <td class="text-muted">Tara Nelson (#79102)</td>
+                                <td class="fw-semibold">Samuel Brody (#86401)</td>
+                                <td class="text-muted">Co-op Vacancy Fill</td>
+                                <td>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <span class="material-symbols-outlined text-primary icon-xs">verified</span> Dean Vance
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="font-monospace small text-muted">2025-04-29 16:45</td>
+                                <td class="fw-medium">Women in CS (WICS-301)</td>
+                                <td><span class="badge badge-primary">President</span></td>
+                                <td class="text-muted">Elena Ramos (#74011)</td>
+                                <td class="fw-semibold text-primary">Ananya Patel (#83109)</td>
+                                <td class="text-muted">Annual Spring Turnover</td>
+                                <td>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <span class="material-symbols-outlined text-primary icon-xs">verified</span> Admin Chen
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 pt-2 border-top small text-muted">
+                    <span>Showing 3 of 48 total verified transition records across St. Jude College</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-outline-secondary border" type="button" disabled>Previous</button>
+                        <button class="btn btn-sm btn-outline-secondary border" type="button">Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

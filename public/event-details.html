@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="shell-type" content="web_standard">
+    <title>Campus Events &amp; Technical Workshops | CampusOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .event-hero {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-light);
+        }
+        .event-hero-media {
+            position: relative;
+            min-height: 280px;
+        }
+        @media (min-width: 768px) {
+            .event-hero-media {
+                min-height: 320px;
+            }
+        }
+        .event-hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        .event-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 28, 48, 0.95), rgba(11, 28, 48, 0.7) 55%, rgba(11, 28, 48, 0.15));
+        }
+        .event-hero-overlay {
+            position: relative;
+            z-index: 2;
+            min-height: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #ffffff;
+        }
+        .event-hero-meta-bar {
+            background: var(--surface-low);
+            border-top: 1px solid var(--border-light);
+        }
+        .badge-glass {
+            background: rgba(211, 228, 254, 0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+        .badge-tertiary {
+            background: #bc4800;
+            color: #ffede6;
+        }
+        .surface-low-box {
+            background: var(--surface-low);
+            border-radius: var(--radius-md);
+        }
+        .surface-high-box {
+            background: var(--surface-high);
+            border-radius: var(--radius-md);
+        }
+        .timeline-list {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+        .timeline-list::before {
+            content: "";
+            position: absolute;
+            left: 0.5rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -1.625rem;
+            top: 0.25rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px #ffffff;
+        }
+        .timeline-dot-tint {
+            background: #0053db;
+        }
+        .sticky-sidebar {
+            position: sticky;
+            top: 88px;
+        }
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--error);
+            display: inline-block;
+            animation: pulseOpacity 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseOpacity {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .map-preview {
+            height: 176px;
+            border-radius: var(--radius-sm);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .map-pill {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: var(--radius-sm);
+        }
+        .ceu-card {
+            border-left: 4px solid var(--primary) !important;
+        }
+        .related-card-media {
+            position: relative;
+            height: 176px;
+            overflow: hidden;
+        }
+        .related-card-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+        .related-card:hover .related-card-bg {
+            transform: scale(1.05);
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .reg-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            background: rgba(11, 28, 48, 0.55);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .reg-modal-dialog {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            max-width: 448px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(11, 28, 48, 0.25);
+        }
+        .btn-registered {
+            background: var(--surface-high);
+            border-color: var(--surface-high);
+            color: var(--primary);
+            cursor: default;
+        }
+    </style>
+    <script type="module" src="../js/pages/home.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- ================= TOP APP BAR ================= -->
+    <header class="site-header">
+        <nav class="top-nav container" aria-label="Main Navigation">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">
+                    <span class="material-symbols-outlined" style="font-size: 20px;" data-icon="account_balance">account_balance</span>
+                </span>
+                <span>CampusOS</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="clubs.html">Clubs Directory</a>
+                <a class="active" href="events.html">Events</a>
+            </div>
+            <div class="nav-actions">
+                <a class="btn btn-outline-secondary" href="../auth/login.html">Login</a>
+                <a class="btn btn-primary d-inline-flex align-items-center gap-1" href="../auth/register.html">
+                    <span class="material-symbols-outlined" style="font-size: 18px;" data-icon="how_to_reg">how_to_reg</span>
+                    <span>Register</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= MAIN CONTENT CANVAS ================= -->
+    <main class="flex-grow-1">
+        <div class="container page-content">
+            <!-- Breadcrumbs -->
+            <nav aria-label="Breadcrumb" class="breadcrumbs">
+                <a class="d-inline-flex align-items-center gap-1" href="../index.html">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">home</span>
+                    <span>Home</span>
+                </a>
+                <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                <a href="events.html">Events Listing</a>
+                <span class="material-symbols-outlined" style="font-size: 14px;">chevron_right</span>
+                <span class="fw-semibold text-dark text-truncate" style="max-width: 340px;">Hands-on Generative AI with LangChain &amp; RAG</span>
+            </nav>
+
+            <!-- Hero Header Banner Section -->
+            <header class="event-hero mb-4">
+                <div class="event-hero-media">
+                    <div class="event-hero-bg" data-alt="Modern university artificial intelligence high-performance computing laboratory with dual-monitor workstations displaying Python and neural network diagrams, ambient blue and crisp white illumination, academic collaborative setting with sleek glass partitions, architectural photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDyxhz2UyfaWfB4fekMVnHRwG5ss2r-yeZilFiFnjYek_J7QY7fScVYMmxOQ3lCmTvk913U68iprB_mp2Lc-47BY7bIHXgkuOvrlKfexXeg83EFw36xnTInCUin961o0ojjjHMirOjkov7diMDex_oyjsI-bptkG_ac2P2GyzXv6nrJuVdj1i2-CmqMdS12nOIGo0-cXaSXsFqCZnRQnED8_OKfJHq6YHtpBc2cVcE')"></div>
+                    <div class="event-hero-gradient"></div>
+                    <div class="event-hero-overlay p-4 p-md-5">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                            <span class="badge bg-primary text-white text-uppercase d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">psychology</span>
+                                Technical Workshop
+                            </span>
+                            <span class="badge badge-glass text-uppercase">
+                                Core Academic Alignment
+                            </span>
+                            <span class="badge badge-tertiary text-uppercase d-inline-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 14px;">local_fire_department</span>
+                                Almost Full: 2 Seats Left
+                            </span>
+                        </div>
+                        <h1 class="display-6 fw-bold text-white mb-3">
+                            Hands-on Generative AI with LangChain &amp; RAG
+                        </h1>
+                        <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4 small text-light">
+                            <div class="d-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 18px; color: #b4c5ff;">calendar_month</span>
+                                <span>Tuesday, Dec 2, 2025</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 18px; color: #b4c5ff;">schedule</span>
+                                <span>5:30 PM – 7:30 PM EST</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-1">
+                                <span class="material-symbols-outlined" style="font-size: 18px; color: #b4c5ff;">domain</span>
+                                <span>Computing Center Lab 102 (HPC Suite)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Quick Meta Bar -->
+                <div class="event-hero-meta-bar px-4 py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded bg-white shadow-sm small">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 18px;">groups</span>
+                            <span>Hosted by <strong>AI &amp; Machine Learning Guild</strong> &amp; <strong>ACM Chapter</strong></span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded bg-white shadow-sm small">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 18px;">verified</span>
+                            <span>Admission: <strong>Free (Enrolled Students)</strong></span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="eyebrow text-muted">Credential:</span>
+                        <span class="badge badge-primary d-inline-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">school</span>
+                            0.5 Honors CEU
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2-Column Responsive Layout -->
+            <div class="row g-4 align-items-start mb-5">
+                <!-- LEFT MAIN COLUMN (8 cols) -->
+                <div class="col-lg-8 d-flex flex-column gap-4">
+                    <!-- Academic Alignment Banner -->
+                    <section class="surface-low-box p-4 shadow-sm d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box bg-primary text-white flex-shrink-0">
+                                <span class="material-symbols-outlined" style="font-size: 26px;">grade</span>
+                            </div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <span class="h5 fw-bold mb-0">98% Academic Match</span>
+                                    <span class="badge badge-primary">CS 3rd/4th Year</span>
+                                </div>
+                                <p class="text-muted small mb-0 mt-1">
+                                    Formally verified: Satisfies the applied workshop elective milestone for <strong class="text-dark">CS-642 (Applied Natural Language Processing)</strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <a class="btn btn-light text-primary fw-semibold flex-shrink-0 d-inline-flex align-items-center gap-1 shadow-sm" href="#credentials">
+                            <span>View Curriculum Map</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </a>
+                    </section>
+
+                    <!-- Section: About the Workshop -->
+                    <section class="card p-4 p-md-5">
+                        <h2 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 24px;">terminal</span>
+                            About the Workshop
+                        </h2>
+                        <div class="text-muted">
+                            <p>
+                                Join the Campus AI &amp; Machine Learning Guild for an intensive, high-throughput technical sprint into building contextual Large Language Model applications. As retrieval systems eclipse standalone fine-tuning in production feasibility, mastering vector indexing and contextual grounding has become essential for modern computing practitioners.
+                            </p>
+                            <p class="mb-0">
+                                In this session, participants will move past toy API calls to construct a functional <strong>Retrieval-Augmented Generation (RAG)</strong> stack. We will configure <strong>ChromaDB</strong> as an embedded vector database, synthesize embeddings with open-source multi-lingual encoders, and design deterministic retrieval chains using the <strong>LangChain</strong> ecosystem.
+                            </p>
+                        </div>
+
+                        <!-- Technical Modules Bento -->
+                        <div class="row g-3 mt-3">
+                            <div class="col-sm-6">
+                                <div class="surface-low-box p-3 h-100">
+                                    <div class="d-flex align-items-center gap-2 text-primary fw-semibold mb-1">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">dataset</span>
+                                        Document Chunking &amp; Tokenization
+                                    </div>
+                                    <p class="small text-muted mb-0">
+                                        Semantic recursive splitting algorithms and preservation of markdown structures for dense document parsing.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="surface-low-box p-3 h-100">
+                                    <div class="d-flex align-items-center gap-2 text-primary fw-semibold mb-1">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">hub</span>
+                                        Vector Embeddings &amp; Indexing
+                                    </div>
+                                    <p class="small text-muted mb-0">
+                                        Deploying ChromaDB locally with cosine similarity metrics and hybrid sparse-dense multi-vector queries.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="surface-low-box p-3 h-100">
+                                    <div class="d-flex align-items-center gap-2 text-primary fw-semibold mb-1">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">alt_route</span>
+                                        Prompt Chains &amp; Context Assembly
+                                    </div>
+                                    <p class="small text-muted mb-0">
+                                        Dynamic context injection, few-shot conditioning, and hallucination reduction guardrails via LangChain.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="surface-low-box p-3 h-100">
+                                    <div class="d-flex align-items-center gap-2 text-primary fw-semibold mb-1">
+                                        <span class="material-symbols-outlined" style="font-size: 20px;">bolt</span>
+                                        Local LLM Execution
+                                    </div>
+                                    <p class="small text-muted mb-0">
+                                        Hands-on inference using quantized open weights running locally inside pre-configured Docker runtime containers.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section: Detailed Agenda Timeline -->
+                    <section class="card p-4 p-md-5">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                            <h2 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary" style="font-size: 24px;">timer</span>
+                                Detailed Workshop Schedule
+                            </h2>
+                            <span class="badge badge-neutral">
+                                Duration: 120 Minutes
+                            </span>
+                        </div>
+                        <div class="timeline-list d-flex flex-column gap-4">
+                            <!-- Timeline Item 1 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="d-flex flex-column flex-sm-row align-items-sm-baseline justify-content-between gap-1 mb-1">
+                                    <span class="fw-semibold">5:30 PM – 6:00 PM</span>
+                                    <span class="eyebrow">30 Mins Setup</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-1">Check-in, Environment Audit &amp; Docker Provisioning</h3>
+                                <p class="small text-muted mb-0">
+                                    Participants clone the workshop repository. Lab assistants verify local Python 3.11 runtimes, pull pre-compiled ChromaDB containers, and distribute lab HuggingFace inference tokens.
+                                </p>
+                            </div>
+                            <!-- Timeline Item 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="d-flex flex-column flex-sm-row align-items-sm-baseline justify-content-between gap-1 mb-1">
+                                    <span class="fw-semibold">6:00 PM – 6:50 PM</span>
+                                    <span class="eyebrow">50 Mins Lecture &amp; Architecture</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-1">Core LangChain RAG Pipeline &amp; Vector Similarity Search</h3>
+                                <p class="small text-muted mb-0">
+                                    Deep-dive into indexing theory. Live demonstration of document ingestion, semantic chunk overlap strategies, dense vector projection, and constructing LangChain RetrievalQA chains.
+                                </p>
+                            </div>
+                            <!-- Timeline Item 3 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="d-flex flex-column flex-sm-row align-items-sm-baseline justify-content-between gap-1 mb-1">
+                                    <span class="fw-semibold">6:50 PM – 7:20 PM</span>
+                                    <span class="eyebrow">30 Mins Hands-on Lab</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-1">Interactive Build: Campus Course-Catalog Q&amp;A Agent</h3>
+                                <p class="small text-muted mb-0">
+                                    Attendees work in pairs to index the university's 400-page degree syllabus. You will program an autonomous agent capable of resolving complex prerequisite dependencies with zero hallucinations.
+                                </p>
+                            </div>
+                            <!-- Timeline Item 4 -->
+                            <div class="timeline-item">
+                                <div class="timeline-dot timeline-dot-tint"></div>
+                                <div class="d-flex flex-column flex-sm-row align-items-sm-baseline justify-content-between gap-1 mb-1">
+                                    <span class="fw-semibold">7:20 PM – 7:30 PM</span>
+                                    <span class="eyebrow">10 Mins Verification</span>
+                                </div>
+                                <h3 class="h6 fw-bold mb-1">Q&amp;A, Faculty Attestation &amp; Digital Credential Stamping</h3>
+                                <p class="small text-muted mb-0">
+                                    Closing debrief with Faculty Advisor Prof. Rostova. Instant verification check-in scan directly syncing CEU units to your official CampusOS student record.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section: Instructors & Leadership -->
+                    <section class="card p-4 p-md-5">
+                        <h2 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 24px;">badge</span>
+                            Instructors &amp; Academic Advisors
+                        </h2>
+                        <div class="row g-3 mb-4">
+                            <!-- Instructor 1 -->
+                            <div class="col-md-6">
+                                <div class="surface-low-box p-3 h-100 d-flex align-items-start gap-3">
+                                    <div class="avatar avatar-lg overflow-hidden shadow-sm flex-shrink-0" style="width: 56px; height: 56px;">
+                                        <img class="w-100 h-100 object-fit-cover" data-alt="Professional collegiate portrait of Sarah Jenkins, a senior computer science student smiling confidentially in an academic tech center with soft background lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQVVeiBKN_JUUGU0JPyPAsP5fwg7VpK4S55nSqGw22Z3_8f6kc3h9mjd-vWdF8qFTDfr0CdpcZXSUR_b7r-4BnWf6Kf7BFjSkafxIzzAyNOMUFpJ8Oe7OT7ChTYmhzh_tqDh2DAJzBf8X3WFT8nUp-v8namyUpgkb2mPtgplKFSsbOPSSwKmEb1n9VyH2-5rfw6mZYgz4TenKqO2Tosk17UznrSiEwof5s0KsR82A" alt="Sarah Jenkins">
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="h6 fw-bold mb-0 text-truncate">Sarah Jenkins</h3>
+                                        <p class="small text-primary fw-medium mb-0">Lead Instructor • Senior CS</p>
+                                        <p class="small text-muted mb-2">President, AI &amp; Machine Learning Guild</p>
+                                        <p class="small text-muted mb-0 line-clamp-2">
+                                            Incoming ML Systems Intern at OpenAI. Lead researcher in LLM grounding at the High-Performance Computing Institute.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Instructor 2 -->
+                            <div class="col-md-6">
+                                <div class="surface-low-box p-3 h-100 d-flex align-items-start gap-3">
+                                    <div class="avatar avatar-lg overflow-hidden shadow-sm flex-shrink-0" style="width: 56px; height: 56px;">
+                                        <img class="w-100 h-100 object-fit-cover" data-alt="Close-up professional portrait of Alex Morgan, junior computer science student wearing glasses with laptop in university computer science lounge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3puFNlb6Ns2vI4B8aOXVftnBNa3o49yc5bISx8UGrd9Lplqh8eaXwEu707ENy5QAObwDnfJS-oT7X4SiLZn_7rruM-IpePY4IHijkE5VfWQG0ABqjaF5r90LaK6AOB2OJNUlzG5SbXF6WawE9Ez-twGmSW-Wb59tvzyLXRdwEqVjhL3S5cLZpy22I2exStrd4m-WZNzRQ9nE3cF_X1RvLTcImY_HitZGneisdl8M" alt="Alex Morgan">
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="h6 fw-bold mb-0 text-truncate">Alex Morgan</h3>
+                                        <p class="small text-primary fw-medium mb-0">Lab Co-Lead • Junior CS</p>
+                                        <p class="small text-muted mb-2">Vice President, AI &amp; Machine Learning Guild</p>
+                                        <p class="small text-muted mb-0 line-clamp-2">
+                                            Open source contributor to LangChain-Community. Specializes in low-latency ChromaDB indices and embeddings.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Faculty Endorsement Quote Banner -->
+                        <div class="surface-high-box p-4 d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3">
+                            <div class="avatar avatar-lg overflow-hidden shadow-sm flex-shrink-0" style="width: 48px; height: 48px;">
+                                <img class="w-100 h-100 object-fit-cover" data-alt="Portrait of Professor Elena Rostova in university faculty office with academic books and neural computing journals in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJkMf73TubZO_bwSffXp0AiTUsPwEwau6NMuN1nQ9l4U2DQ27j8LPS-8FXObhIZ1qPrjf9YbdWrfJ3kfHmTYyeNdRioGH4Pvmovnmw23pVKXzTOjYA_3ADpa5kaY-ySSO9g3VT81QTygssrk0pi0GrBNCo7oA5NsW9PXV5HJp9u3xLCMh9KGtBq079qOk4jyogiycSzgLKPWeJBFinFXDbSREaK1UQvg-v5E9VpmU" alt="Prof. Elena Rostova">
+                            </div>
+                            <div class="flex-grow-1">
+                                <p class="small fst-italic mb-1">
+                                    “This workshop is directly coordinated with our departmental curriculum to provide students with the real-world applied vector infrastructure skills industry leaders actively demand.”
+                                </p>
+                                <p class="small fw-bold mb-0">
+                                    Prof. Elena Rostova — <span class="fw-normal text-muted">Dept. of Artificial Intelligence &amp; Computing Systems</span>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section: Hardware Requirements -->
+                    <section class="card p-4 p-md-5">
+                        <h2 class="h5 fw-bold mb-4 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 24px;">laptop_mac</span>
+                            Hardware Requirements &amp; What to Bring
+                        </h2>
+                        <div class="row g-3">
+                            <div class="col-sm-4">
+                                <div class="surface-low-box p-3 h-100 d-flex flex-column gap-2">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 24px;">memory</span>
+                                    <span class="fw-semibold">Laptop Specs</span>
+                                    <p class="small text-muted mb-0">
+                                        Minimum 8GB RAM (16GB recommended). macOS, Linux, or Windows with WSL2 enabled.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="surface-low-box p-3 h-100 d-flex flex-column gap-2">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 24px;">inventory_2</span>
+                                    <span class="fw-semibold">Pre-installed Software</span>
+                                    <p class="small text-muted mb-0">
+                                        Docker Desktop installed and running, Python 3.11+, and an active GitHub student account.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="surface-low-box p-3 h-100 d-flex flex-column gap-2">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 24px;">badge</span>
+                                    <span class="fw-semibold">Physical ID Card</span>
+                                    <p class="small text-muted mb-0">
+                                        Valid University Student Campus ID Card for physical door access to Computing Lab 102 after 6 PM.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- RIGHT STICKY SIDEBAR (4 cols) -->
+                <aside class="col-lg-4 d-flex flex-column gap-4 sticky-sidebar">
+                    <!-- Primary Registration Action Card -->
+                    <div class="card p-4">
+                        <!-- Live Countdown Pill -->
+                        <div class="surface-low-box p-3 mb-3 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="pulse-dot"></span>
+                                <span class="small text-uppercase fw-bold text-muted" style="font-size: 11px;">Registration Cutoff</span>
+                            </div>
+                            <span class="small fw-bold text-danger">Closes in 4h 20m</span>
+                        </div>
+
+                        <!-- Real-time Capacity Progress Indicator -->
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-semibold">Lab Capacity</span>
+                                <span class="small text-primary fw-bold">38 / 40 Seats Filled</span>
+                            </div>
+                            <div class="progress" style="height: 12px; border-radius: 999px; background-color: var(--surface-container);">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 95%; border-radius: 999px;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-2 small text-muted" style="font-size: 12px;">
+                                <span>95% booked</span>
+                                <span class="text-danger fw-bold d-inline-flex align-items-center gap-1">
+                                    <span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
+                                    Only 2 seats remaining
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Big Primary CTA -->
+                        <button class="btn btn-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2" id="registerBtn">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">badge</span>
+                            <span>Register Now with Campus ID</span>
+                        </button>
+                        <p class="text-center text-muted mt-2 mb-0" style="font-size: 12px;">
+                            Instant confirmation via university email • Zero cancellation fee
+                        </p>
+
+                        <!-- Secondary Actions -->
+                        <div class="row g-2 mt-3 pt-3 border-top">
+                            <div class="col-6">
+                                <button class="btn btn-light w-100 py-2 d-flex align-items-center justify-content-center gap-1 small fw-medium">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px;">calendar_add_on</span>
+                                    <span>Add to Cal</span>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-light w-100 py-2 d-flex align-items-center justify-content-center gap-1 small fw-medium">
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px;">share</span>
+                                    <span>Share Link</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Student Verification Notice -->
+                        <div class="surface-low-box p-3 mt-3 d-flex align-items-start gap-2">
+                            <span class="material-symbols-outlined text-primary flex-shrink-0" style="font-size: 18px;">lock</span>
+                            <p class="small text-muted mb-0">
+                                Reserved exclusively for currently matriculated undergraduate &amp; graduate engineering candidates.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Venue & Security Badge Card -->
+                    <div class="card p-4 d-flex flex-column gap-3">
+                        <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary" style="font-size: 20px;">location_on</span>
+                            Venue &amp; Laboratory Access
+                        </h3>
+                        <!-- Interactive Map Module -->
+                        <div class="map-preview shadow-sm" data-location="Computing Center Lab 102, University Campus" style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')">
+                            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(37, 99, 235, 0.1);"></div>
+                            <div class="map-pill px-3 py-1 shadow-sm d-flex align-items-center gap-2">
+                                <span class="status-dot m-0"></span>
+                                <span class="small fw-bold">Computing Center • 1st Floor</span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column gap-2 small text-muted">
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0" style="font-size: 18px;">meeting_room</span>
+                                <span><strong>Room:</strong> Lab 102 (Adjacent to Central Server Room)</span>
+                            </div>
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0" style="font-size: 18px;">key</span>
+                                <span><strong>Building Access:</strong> Exterior card reader activates student badges from 5:15 PM.</span>
+                            </div>
+                            <div class="d-flex align-items-start gap-2">
+                                <span class="material-symbols-outlined text-primary flex-shrink-0" style="font-size: 18px;">accessible</span>
+                                <span>Wheelchair accessible via West entrance elevator.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extracurricular Honors CEU Badge Card -->
+                    <div class="card ceu-card p-4" id="credentials">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <div class="icon-box" style="width: 40px; height: 40px;">
+                                <span class="material-symbols-outlined" style="font-size: 22px;">workspace_premium</span>
+                            </div>
+                            <div>
+                                <h4 class="h6 fw-bold mb-0">Academic Honors CEU</h4>
+                                <span class="eyebrow">Verified Micro-Credential</span>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0 mt-2">
+                            Attendance is recorded through physical barcode scan upon entrance. Successfully completes 0.5 elective units toward the <strong>Applied AI Engineering Undergraduate Certificate</strong>.
+                        </p>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Bottom Section: Related Upcoming Workshops & Events -->
+            <section class="pt-4 border-top">
+                <div class="page-heading border-0 pb-3 mb-3">
+                    <div>
+                        <p class="eyebrow mb-1">Expand Your Technical Skills</p>
+                        <h2 class="h3 fw-bold mb-0">Related Upcoming Workshops &amp; Events</h2>
+                    </div>
+                    <a class="text-link" href="events.html">
+                        <span>Browse All 24 Campus Events</span>
+                        <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+                    </a>
+                </div>
+
+                <!-- Related 3-Card Grid -->
+                <div class="row g-4">
+                    <!-- Event Card 1 -->
+                    <div class="col-md-4">
+                        <article class="card related-card h-100 overflow-hidden d-flex flex-column">
+                            <div class="related-card-media">
+                                <div class="related-card-bg" data-alt="Modern server cloud racks and networking hardware with blue LED activity lights in a secure campus datacenter facility." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSNmqS4FMjU2xngo8LhukBQSNsmfUc-2PJB1_uoZ5AsJVEslq8sx56nt5aUyWB1nupGfiPrWArV02jhvkNIZc8GjwERWKbaHa89Seeg1m_rDGE--dWvLllA4jhaedvW7SZt9XP_TqgR6-dvW0g_BEajSSjKeuKMk3wNfYrqk-Gj6zCZ1VP2RNnA88qmAZUZUZ2i1Ue-fVcu_SFkVzbZwt1qgKCy4vZhv7iGJSdaoA')"></div>
+                                <span class="badge bg-white text-primary position-absolute top-0 start-0 m-3 shadow-sm">
+                                    Cloud Systems
+                                </span>
+                                <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 end-0 m-3">
+                                    18 Seats Available
+                                </span>
+                            </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                                        <span class="material-symbols-outlined text-primary" style="font-size: 16px;">calendar_today</span>
+                                        <span>Dec 5, 2025 • 6:00 PM</span>
+                                    </div>
+                                    <h3 class="h6 fw-bold line-clamp-2">
+                                        Cloud Infrastructure with AWS ECS &amp; Docker
+                                    </h3>
+                                    <p class="small text-muted mt-2 line-clamp-2">
+                                        Learn automated cluster provisioning, container registry pipelines, and stateful volume synchronization.
+                                    </p>
+                                </div>
+                                <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
+                                    <span class="small text-muted">Cloud Architecture Club</span>
+                                    <a class="text-link small" href="event-details.html">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Event Card 2 -->
+                    <div class="col-md-4">
+                        <article class="card related-card h-100 overflow-hidden d-flex flex-column">
+                            <div class="related-card-media">
+                                <div class="related-card-bg" data-alt="Vibrant campus auditorium hackathon with student teams collaborating over laptops, whiteboards with mathematical formulas, and presentation screens." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD-XJWQ3chuFFavYkJ5AOr6wVK6qOqaIU7HjWVmZtO9ZsSf8tDwYKzrOIgwwfhkbsfYrlu3srji1At51uObrF3oSlli6OX9_-G6NI44lhS63-fqOdWbHwXhE5dZj5-kTcpRPFR_X6eVnOX5KmuTZDHTEhx1RH3jCh1EmMZYNuWvIiUx1KIkn28FcrU-SxRjcJWYjCTIkNl9wxwV9yYoUknQOVJQIeCy-yxNVpexIXM')"></div>
+                                <span class="badge bg-white position-absolute top-0 start-0 m-3 shadow-sm" style="color: #943700;">
+                                    Major Hackathon
+                                </span>
+                                <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 end-0 m-3">
+                                    Registration Open
+                                </span>
+                            </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                                        <span class="material-symbols-outlined text-primary" style="font-size: 16px;">calendar_today</span>
+                                        <span>Dec 12–14, 2025</span>
+                                    </div>
+                                    <h3 class="h6 fw-bold line-clamp-2">
+                                        Campus AI Winter Hackathon 2025: Autonomous Systems
+                                    </h3>
+                                    <p class="small text-muted mt-2 line-clamp-2">
+                                        48-hour collaborative build competition featuring $10,000 in university research grants and corporate mentorship.
+                                    </p>
+                                </div>
+                                <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
+                                    <span class="small text-muted">College of Engineering</span>
+                                    <a class="text-link small" href="event-details.html">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Event Card 3 -->
+                    <div class="col-md-4">
+                        <article class="card related-card h-100 overflow-hidden d-flex flex-column">
+                            <div class="related-card-media">
+                                <div class="related-card-bg" data-alt="Cybersecurity defense war room with matrices of terminal windows, digital packet captures, and network penetration topologies displayed on dark screens." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFu-WrN_Cx5mcj_mUANfkABshJbm19gbL8EODh7j0K9nRndFaqHCrJZyAJaheMUhTYtXYlVXQRntoUvJKpasIRP20yLWcIvV5SukxyU1nx5_bvImuYkVpdVq9GzDHIhDQlA8_5lDku3YA4GOGxWlMojDmOQkVlU-I3khEFwuGpIbXLawp9XNFd8UBAbE8gjJVqYYlBGIU1yahRXeURq9OdBZqNcSkLEiUzsbFe17U')"></div>
+                                <span class="badge bg-white text-primary position-absolute top-0 start-0 m-3 shadow-sm">
+                                    Security Sprint
+                                </span>
+                                <span class="badge bg-dark bg-opacity-75 text-white position-absolute bottom-0 end-0 m-3">
+                                    8 Seats Left
+                                </span>
+                            </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                                        <span class="material-symbols-outlined text-primary" style="font-size: 16px;">calendar_today</span>
+                                        <span>Dec 18, 2025 • 4:00 PM</span>
+                                    </div>
+                                    <h3 class="h6 fw-bold line-clamp-2">
+                                        Cyber Range CTF: Red Team vs. Blue Team Simulation
+                                    </h3>
+                                    <p class="small text-muted mt-2 line-clamp-2">
+                                        Live hands-on cyber defense exercise defending university subnet honeypots against mock penetration adversaries.
+                                    </p>
+                                </div>
+                                <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
+                                    <span class="small text-muted">Cybersecurity Society</span>
+                                    <a class="text-link small" href="event-details.html">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">chevron_right</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Registration Confirmation Dialog (Modal simulation) -->
+            <div class="reg-modal-backdrop d-none" id="regModal">
+                <div class="reg-modal-dialog">
+                    <div class="icon-box rounded-circle mb-3">
+                        <span class="material-symbols-outlined" style="font-size: 28px;">how_to_reg</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-2">Confirm Registration</h3>
+                    <p class="small text-muted mb-3">
+                        You are reserving 1 of the 2 remaining spots for <strong class="text-dark">Hands-on Generative AI with LangChain &amp; RAG</strong>.
+                    </p>
+                    <div class="surface-low-box p-3 mb-4 d-flex flex-column gap-2 small">
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Academic Credit:</span>
+                            <span class="fw-semibold">0.5 Honors CEU</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Prerequisite:</span>
+                            <span class="fw-semibold text-primary">CS-642 Eligible</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Badge Required:</span>
+                            <span class="fw-semibold">Computing Lab 102</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-light flex-grow-1" id="cancelModalBtn">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-1" id="confirmRegisterBtn">
+                            <span>Authorize</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-top mt-auto py-4">
+        <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-column align-items-center align-items-md-start gap-1">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="brand-mark" style="width: 24px; height: 24px; font-size: 12px; border-radius: 6px;">C</span>
+                    <span class="h6 fw-bold mb-0">CampusOS</span>
+                </div>
+                <p class="small text-muted mb-0">
+                    © 2025 CampusOS Collegiate Network. Authorized University Partner.
+                </p>
+            </div>
+            <nav aria-label="Footer Navigation" class="d-flex flex-wrap align-items-center justify-content-center gap-3 small">
+                <a class="text-muted text-decoration-none" href="../index.html">About Portal</a>
+                <a class="text-muted text-decoration-none" href="clubs.html">Clubs Directory</a>
+                <a class="text-muted text-decoration-none" href="events.html">Events Calendar</a>
+                <a class="text-muted text-decoration-none" href="#">Campus Safety</a>
+                <a class="text-muted text-decoration-none" href="#">Privacy Policy</a>
+                <a class="text-muted text-decoration-none" href="#">Terms of Governance</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

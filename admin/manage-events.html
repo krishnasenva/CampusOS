@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events | CampusOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+    <style>
+        .event-pending-row {
+            background-color: rgba(254, 243, 199, 0.35);
+        }
+        .date-box-primary {
+            background-color: var(--primary);
+            color: #fff;
+        }
+        .date-box-tentative {
+            border: 2px dashed var(--border);
+            background-color: var(--surface-high);
+        }
+        .progress-thin {
+            height: 6px;
+        }
+        .badge-danger-soft {
+            background-color: var(--error-bg);
+            color: var(--error);
+        }
+    </style>
+    <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- ==================== LEFT FIXED SIDEBAR ==================== -->
+    <aside class="sidebar">
+        <a class="sidebar-brand d-flex align-items-center gap-2 text-decoration-none text-dark fw-semibold" href="../index.html">
+            <span class="brand-mark"><span class="material-symbols-outlined">shield</span></span>
+            <span>CampusOS<small>Student Affairs Portal</small></span>
+        </a>
+
+        <a class="btn btn-primary sidebar-action d-flex align-items-center justify-content-center gap-2" href="club-form.html">
+            <span class="material-symbols-outlined fs-6" data-icon="add_circle">add_circle</span>
+            <span>New Request</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+            <a href="dashboard.html">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="manage-clubs.html">
+                <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                <span>Clubs &amp; Organizations</span>
+            </a>
+            <a href="manage-users.html">
+                <span class="material-symbols-outlined" data-icon="badge">badge</span>
+                <span>Users &amp; Members</span>
+            </a>
+            <a class="active" href="manage-events.html">
+                <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                <span>Events &amp; Calendar</span>
+            </a>
+            <a href="reports.html">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span>Reports</span>
+            </a>
+            <a href="announcements.html">
+                <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                <span>Announcements</span>
+            </a>
+            <a href="settings.html">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <a class="logout-link" href="../auth/login.html">
+            <span class="material-symbols-outlined" data-icon="logout">logout</span>
+            <span>Logout</span>
+        </a>
+    </aside>
+
+    <!-- ==================== DASHBOARD SHELL ==================== -->
+    <div class="dashboard-shell">
+        <!-- Top Header -->
+        <header class="dashboard-header">
+            <div class="d-flex align-items-center gap-3">
+                <label class="dashboard-search mb-0">
+                    <span class="material-symbols-outlined" data-icon="search">search</span>
+                    <input class="form-control" type="search" placeholder="Search clubs, student IDs, charters...">
+                </label>
+                <div class="d-none d-xl-flex align-items-center gap-2 px-3 py-1 rounded-pill border bg-light">
+                    <span class="material-symbols-outlined text-primary fs-6" data-icon="school">school</span>
+                    <span class="small fw-semibold">St. Jude College of Engineering</span>
+                    <span class="badge badge-primary">Chartered</span>
+                </div>
+            </div>
+
+            <div class="header-profile">
+                <button class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex align-items-center gap-1" type="button">
+                    <span class="material-symbols-outlined fs-6" data-icon="file_download">file_download</span>
+                    <span>Export CSV Data</span>
+                </button>
+                <a class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" href="club-form.html">
+                    <span class="material-symbols-outlined fs-6" data-icon="add">add</span>
+                    <span>Create Club</span>
+                </a>
+                <button class="icon-button position-relative p-2" type="button" title="Notifications">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    <span class="position-absolute top-0 end-0 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <button class="icon-button p-2" type="button" title="Help">
+                    <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                </button>
+                <div class="avatar">DV</div>
+                <div>
+                    <strong>Dean Vance</strong>
+                    <small>Student Affairs</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Breadcrumb & Cycle Status -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                <div class="d-flex align-items-center gap-2 small text-muted">
+                    <span class="material-symbols-outlined text-primary fs-6" data-icon="account_balance">account_balance</span>
+                    <span>Campus Governance</span>
+                    <span>/</span>
+                    <span class="fw-semibold text-dark">Events Oversight &amp; Compliance</span>
+                </div>
+                <span class="semester-badge d-inline-flex align-items-center gap-2 align-self-start align-self-sm-auto">
+                    <span class="status-dot me-0"></span>
+                    Fall Term 2025 Cycle • Live Audit Feed
+                </span>
+            </div>
+
+            <!-- Page Header -->
+            <section class="welcome-card flex-column flex-xl-row align-items-xl-center gap-3">
+                <div>
+                    <p class="eyebrow mb-1">Events &amp; Calendar</p>
+                    <h1>Campus-Wide Events &amp; Workshop Oversight</h1>
+                    <p class="mb-0">Monitor, audit, and manage all student club events, workshops, hackathons, and guest seminars scheduled across university venues.</p>
+                </div>
+                <div class="welcome-actions flex-wrap">
+                    <button class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 border" type="button">
+                        <span class="material-symbols-outlined fs-6" data-icon="table_view">table_view</span>
+                        <span>Export Master Calendar CSV</span>
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-6" data-icon="domain_verification">domain_verification</span>
+                        <span>Facility Conflict Checker</span>
+                    </button>
+                    <button class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" type="button">
+                        <span class="material-symbols-outlined fs-6" data-icon="add_task">add_task</span>
+                        <span>+ Sanction Institutional Event</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Executive Metric KPI Blocks -->
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Total Campus Events</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined fs-5" data-icon="calendar_month">calendar_month</span>
+                        </div>
+                    </div>
+                    <strong>64 Scheduled</strong>
+                    <small>+12 added this month</small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Facility Reservations</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined fs-5" data-icon="meeting_room">meeting_room</span>
+                        </div>
+                    </div>
+                    <strong>28 Active Venues</strong>
+                    <small class="text-muted">Auditorium, HPC Lab 102, Turing Hall</small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Total RSVPs &amp; Turnout</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined fs-5" data-icon="groups">groups</span>
+                        </div>
+                    </div>
+                    <strong>4,820 Attendees</strong>
+                    <small>91.4% verified check-in rate</small>
+                </article>
+
+                <article class="metric-card">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>Safety &amp; OSA Compliance</span>
+                        <div class="icon-box" style="width: 34px; height: 34px;">
+                            <span class="material-symbols-outlined fs-5" data-icon="verified_user">verified_user</span>
+                        </div>
+                    </div>
+                    <strong>100% Cleared</strong>
+                    <small class="text-primary">Zero pending conduct flags</small>
+                </article>
+            </section>
+
+            <!-- Operational Filter, Search, and Tabs Section -->
+            <section class="dashboard-card">
+                <div class="row g-2 align-items-center mb-3">
+                    <div class="col-12 col-md-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <span class="material-symbols-outlined fs-6 text-muted" data-icon="search">search</span>
+                            </span>
+                            <input class="form-control border-start-0" type="text" placeholder="Search events by title, organizing club, venue, or coordinator...">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" aria-label="Filter by category">
+                            <option>All Categories</option>
+                            <option>Technical Workshops</option>
+                            <option>Hackathons &amp; Sprints</option>
+                            <option>Cultural &amp; Arts</option>
+                            <option>Career &amp; Industry</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" aria-label="Filter by venue">
+                            <option>All Venues</option>
+                            <option>Computing Center Lab 102</option>
+                            <option>Auditorium South &amp; Atrium</option>
+                            <option>Engineering Hall 304</option>
+                            <option>Cyber-Range Sandbox 201</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" aria-label="Filter by status">
+                            <option>Status: All</option>
+                            <option>Published / Approved</option>
+                            <option>Draft / In-Review</option>
+                            <option>Needs Review</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select class="form-select form-select-sm" aria-label="Sort events">
+                            <option>Sort: Date (Earliest)</option>
+                            <option>Sort: RSVPs (Highest)</option>
+                            <option>Sort: Capacity Status</option>
+                            <option>Sort: Recently Created</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Segmented Pill Chips -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button class="btn btn-dark btn-sm rounded-pill px-3" type="button">All Events (64)</button>
+                    <button class="btn btn-light btn-sm rounded-pill px-3" type="button">Technical Workshops (24)</button>
+                    <button class="btn btn-light btn-sm rounded-pill px-3" type="button">Hackathons &amp; Sprints (8)</button>
+                    <button class="btn btn-light btn-sm rounded-pill px-3" type="button">General Body Meetings (18)</button>
+                    <button class="btn btn-sm rounded-pill px-3 badge-danger-soft fw-semibold d-inline-flex align-items-center gap-1 border-0" type="button">
+                        <span class="rounded-circle bg-danger d-inline-block" style="width: 6px; height: 6px;"></span>
+                        Requires OSA Review (3)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Master Events Oversight Table -->
+            <section class="dashboard-card p-0 overflow-hidden">
+                <div class="card-heading px-3 py-2 bg-light mb-0">
+                    <div class="d-flex align-items-center gap-2 small">
+                        <span class="text-uppercase fw-semibold text-muted">Sanctioned Calendar Registry</span>
+                        <span class="text-muted">|</span>
+                        <span class="text-primary fw-medium">Fall 2025 Authorized Docket</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 small text-muted">
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="status-dot me-0"></span> Regular Status
+                        </span>
+                        <span class="d-inline-flex align-items-center gap-1">
+                            <span class="rounded-circle bg-warning d-inline-block" style="width: 8px; height: 8px;"></span> Pending Review
+                        </span>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event &amp; Organizing Club</th>
+                                <th>Capacity / Turnout</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ITEM 1: GenAI with LangChain -->
+                            <tr>
+                                <td style="width: 82px;">
+                                    <div class="date-box">
+                                        <span class="text-uppercase text-primary fw-bold">Dec</span>
+                                        <strong>02</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h2 class="h6 mb-0 fw-semibold">Hands-on Generative AI with LangChain &amp; RAG</h2>
+                                        <span class="badge badge-primary d-inline-flex align-items-center gap-1">
+                                            <span class="status-dot me-0"></span>
+                                            OSA Approved / Published
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1 text-dark fw-medium">
+                                            <span class="material-symbols-outlined fs-6 text-muted" data-icon="groups">groups</span>
+                                            AI &amp; Machine Learning Guild (#AIML-112)
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="person">person</span>
+                                            Sarah Jenkins
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="schedule">schedule</span>
+                                            5:30 PM - 7:30 PM EST
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="location_on">location_on</span>
+                                            Computing Center Lab 102 (Cap: 40)
+                                        </span>
+                                    </div>
+                                </td>
+                                <td style="min-width: 170px;">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-muted">Capacity</span>
+                                        <span class="fw-semibold">38/40 (95%)</span>
+                                    </div>
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <button class="btn btn-light btn-sm" type="button">View Dossier</button>
+                                        <button class="btn btn-light btn-sm" type="button">Inspect Roster</button>
+                                        <button class="btn btn-light btn-sm px-2" type="button" title="Room Details">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="meeting_room">meeting_room</span>
+                                        </button>
+                                        <button class="icon-button p-1" type="button" title="Administrative Actions">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="more_vert">more_vert</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- ITEM 2: Campus AI Hackathon 2025 -->
+                            <tr>
+                                <td>
+                                    <div class="date-box date-box-primary">
+                                        <span class="text-uppercase">Dec</span>
+                                        <strong style="font-size: 15px;">05-06</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h2 class="h6 mb-0 fw-semibold">Campus AI Hackathon 2025: Sprint 2</h2>
+                                        <span class="badge bg-primary text-white d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined" style="font-size: 13px;" data-icon="star">star</span>
+                                            OSA Approved / Flagship Event
+                                        </span>
+                                        <span class="badge badge-neutral d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined" style="font-size: 13px;" data-icon="payments">payments</span>
+                                            $1,200 Grant Disbursed
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1 text-dark fw-medium">
+                                            <span class="material-symbols-outlined fs-6 text-muted" data-icon="groups">groups</span>
+                                            AIML Guild (#AIML-112) &amp; ACM Chapter Joint
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="timer">timer</span>
+                                            48-Hour Continuous Sprint
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="location_on">location_on</span>
+                                            Main Campus Auditorium South &amp; Atrium (Cap: 150)
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-muted">Capacity</span>
+                                        <span class="fw-semibold">82/100 (82%)</span>
+                                    </div>
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 82%;" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <button class="btn btn-light btn-sm" type="button">View Teams</button>
+                                        <button class="btn btn-primary btn-sm" type="button">Manage Logistics</button>
+                                        <button class="icon-button p-1" type="button" title="Event Options">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="more_vert">more_vert</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- ITEM 3: Cloud Infrastructure with Docker -->
+                            <tr>
+                                <td>
+                                    <div class="date-box opacity-75">
+                                        <span class="text-uppercase text-muted">Nov</span>
+                                        <strong class="text-secondary">22</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h2 class="h6 mb-0 fw-semibold">Cloud Infrastructure &amp; Containerization with Docker &amp; AWS</h2>
+                                        <span class="badge badge-neutral d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined" style="font-size: 13px;" data-icon="task_alt">task_alt</span>
+                                            Completed / Verified
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1 text-dark fw-medium">
+                                            <span class="material-symbols-outlined fs-6 text-muted" data-icon="groups">groups</span>
+                                            Google Developer Student Club (#GDSC-009)
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="schedule">schedule</span>
+                                            2:00 PM - 5:00 PM
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="location_on">location_on</span>
+                                            Engineering Hall 304 (Cap: 50)
+                                        </span>
+                                        <span class="fw-semibold text-primary">50 Checked In (100% Turnout)</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-muted">Registration</span>
+                                        <span class="fw-semibold">50/50 (Full)</span>
+                                    </div>
+                                    <div class="progress progress-thin mb-1">
+                                        <div class="progress-bar bg-secondary" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <span class="small text-muted d-block text-end">4 Waitlisted</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <button class="btn btn-light btn-sm" type="button">Archive &amp; Log</button>
+                                        <button class="icon-button p-1" type="button" title="Administrative Actions">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="more_vert">more_vert</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- ITEM 4: Transformer Architecture Deep Dive (Needs Review) -->
+                            <tr class="event-pending-row">
+                                <td>
+                                    <div class="date-box date-box-tentative">
+                                        <span class="text-uppercase text-warning fw-bold">Jan</span>
+                                        <strong>15</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h2 class="h6 mb-0 fw-semibold">Transformer Architecture Deep Dive: Math &amp; Attention</h2>
+                                        <span class="badge badge-warning d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined" style="font-size: 13px;" data-icon="pending">pending</span>
+                                            Draft / Pending Facility Approval
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1 text-dark fw-medium">
+                                            <span class="material-symbols-outlined fs-6 text-muted" data-icon="groups">groups</span>
+                                            AI &amp; Machine Learning Guild
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="event">event</span>
+                                            Jan 15, 2026 (Tentative Booking)
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1 text-warning fw-medium">
+                                            <span class="material-symbols-outlined fs-6" data-icon="warning">warning</span>
+                                            Computing Lab 104 (Pending Confirmation)
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="small text-muted">Awaiting room clearance</span>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <button class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" type="button">
+                                            <span class="material-symbols-outlined fs-6" data-icon="check">check</span>
+                                            <span>Approve Facility Request</span>
+                                        </button>
+                                        <button class="btn btn-outline-danger btn-sm" type="button">Decline with Note</button>
+                                        <button class="icon-button p-1" type="button" title="More">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="more_vert">more_vert</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- ITEM 5: Inter-Collegiate Cyber Defense CTF -->
+                            <tr>
+                                <td>
+                                    <div class="date-box">
+                                        <span class="text-uppercase text-primary fw-bold">Dec</span>
+                                        <strong>06</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <h2 class="h6 mb-0 fw-semibold">Inter-Collegiate Cyber Defense CTF</h2>
+                                        <span class="badge badge-primary d-inline-flex align-items-center gap-1">
+                                            <span class="status-dot me-0"></span>
+                                            OSA Approved
+                                        </span>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-3 small text-muted">
+                                        <span class="d-inline-flex align-items-center gap-1 text-dark fw-medium">
+                                            <span class="material-symbols-outlined fs-6 text-muted" data-icon="groups">groups</span>
+                                            Campus Cybersecurity Alliance (#CYBER-095)
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="schedule">schedule</span>
+                                            10:00 AM - 3:00 PM
+                                        </span>
+                                        <span class="d-inline-flex align-items-center gap-1">
+                                            <span class="material-symbols-outlined fs-6" data-icon="location_on">location_on</span>
+                                            Cyber-Range Sandbox Lab 201 (Cap: 40)
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-muted">Capacity</span>
+                                        <span class="fw-semibold">18/40 (45%)</span>
+                                    </div>
+                                    <div class="progress progress-thin">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <div class="d-inline-flex align-items-center gap-1">
+                                        <button class="btn btn-light btn-sm" type="button">View Dossier</button>
+                                        <button class="btn btn-light btn-sm" type="button">Inspect Roster</button>
+                                        <button class="icon-button p-1" type="button" title="Administrative Actions">
+                                            <span class="material-symbols-outlined fs-6 align-middle" data-icon="more_vert">more_vert</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabular Footer Pagination -->
+                <div class="px-3 py-3 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 bg-white">
+                    <span class="small text-muted">
+                        Showing <strong class="text-dark">1-5</strong> of <strong class="text-dark">64</strong> scheduled events
+                    </span>
+                    <nav aria-label="Events pagination">
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled">
+                                <button class="page-link" type="button" disabled aria-label="Previous">
+                                    <span class="material-symbols-outlined fs-6 align-middle" data-icon="chevron_left">chevron_left</span>
+                                </button>
+                            </li>
+                            <li class="page-item active"><button class="page-link" type="button">1</button></li>
+                            <li class="page-item"><button class="page-link" type="button">2</button></li>
+                            <li class="page-item"><button class="page-link" type="button">3</button></li>
+                            <li class="page-item disabled"><span class="page-link">...</span></li>
+                            <li class="page-item"><button class="page-link" type="button">13</button></li>
+                            <li class="page-item">
+                                <button class="page-link" type="button" aria-label="Next">
+                                    <span class="material-symbols-outlined fs-6 align-middle" data-icon="chevron_right">chevron_right</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+
+            <!-- Bottom Regulatory Notice & Safety Guidance Callout -->
+            <section class="dashboard-card bg-light d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3">
+                <div class="icon-box flex-shrink-0 bg-white border">
+                    <span class="material-symbols-outlined fs-5" data-icon="local_police">local_police</span>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <h3 class="h6 mb-0 fw-semibold">Automatic Fire Marshal and Safety Compliance</h3>
+                        <span class="badge badge-neutral">Policy Section 4.B</span>
+                    </div>
+                    <p class="small text-muted mb-0">
+                        Room reservations exceeding 80% capacity automatically prompt campus security staffing notice. Events involving outside visitors or physical fabrication labs require approved Environmental Health &amp; Safety (EHS) clearances 72 hours prior to execution.
+                    </p>
+                </div>
+                <button class="btn btn-link btn-sm text-decoration-none d-none d-md-inline-flex align-items-center gap-1 flex-shrink-0 fw-semibold" type="button">
+                    <span>Read OSA Protocol</span>
+                    <span class="material-symbols-outlined fs-6" data-icon="north_east">north_east</span>
+                </button>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

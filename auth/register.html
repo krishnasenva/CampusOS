@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_standard" name="shell-type"/>
+  <title>CampusOS - St. Jude College of Engineering Student Clubs Portal</title>
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous"/>
+  <!-- Project Custom CSS -->
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+
+  <!-- Inter Google Font -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap 5.3.3 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <!-- Page Module -->
+  <script type="module" src="../js/pages/register.js"></script>
+</head>
+<body class="auth-page d-flex flex-column min-vh-100">
+  <!-- TOP NAVBAR COMPONENT -->
+  <header class="border-bottom bg-white sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../index.html">
+          <span class="brand-mark">
+            <span class="material-symbols-outlined fs-5" data-icon="shield">shield</span>
+          </span>
+          <span>CampusOS</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="../public/clubs.html">Clubs Directory</a></li>
+            <li class="nav-item"><a class="nav-link" href="../public/events.html">Events Calendar</a></li>
+            <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <a class="btn btn-outline-secondary border-0" href="login.html">Login</a>
+            <a class="btn btn-primary d-inline-flex align-items-center gap-1" href="register.html">
+              <span class="material-symbols-outlined fs-6" data-icon="badge">badge</span>
+              <span>Student Register</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CANVAS -->
+  <main class="auth-main flex-grow-1 flex-column">
+    <div class="container d-flex flex-column align-items-center">
+      <!-- Registration Card -->
+      <div class="card auth-card register-card border-0 shadow-sm">
+        <div class="card-body p-4 p-sm-5">
+          <!-- Header with Logo & Portal Identity -->
+          <div class="d-flex flex-column align-items-center text-center pb-4 border-bottom">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="d-flex align-items-center justify-content-center bg-primary text-white rounded-3 shadow-sm" style="width: 48px; height: 48px;">
+                <span class="material-symbols-outlined fs-3" data-icon="school">school</span>
+              </div>
+              <div class="text-start">
+                <div class="d-flex align-items-baseline gap-1">
+                  <span class="fs-4 fw-bold text-dark">Campus</span>
+                  <span class="fs-4 fw-bold text-primary">OS</span>
+                </div>
+                <p class="eyebrow mb-0">Collegiate Network</p>
+              </div>
+            </div>
+            <h1 class="h3 fw-bold text-dark mb-2">
+              Create Student Account
+            </h1>
+            <p class="small text-secondary mb-0" style="max-width: 460px;">
+              Self-registration for verified enrolled students to explore clubs, register for collegiate workshops, and receive personalized academic recommendations.
+            </p>
+          </div>
+
+          <!-- Administrative Notice Banner -->
+          <div class="alert alert-primary border-0 bg-light-subtle d-flex align-items-start gap-3 mt-4 mb-4 rounded-3">
+            <span class="material-symbols-outlined text-primary flex-shrink-0 mt-1" data-icon="verified_user">verified_user</span>
+            <div class="text-start">
+              <p class="small fw-semibold text-primary mb-1">
+                Official Enrolment Verification Notice
+              </p>
+              <p class="small text-secondary mb-0">
+                Public registration automatically provisions verified <strong class="text-dark">Student</strong> accounts. Club Executive, Officer, and Administrative leadership privileges must be commissioned directly by the College Administration.
+              </p>
+            </div>
+          </div>
+
+          <!-- Structured Registration Form -->
+          <form class="d-flex flex-column gap-4" id="registrationForm">
+            <!-- SECTION 1: Personal & Academic Credentials -->
+            <section>
+              <div class="section-header">
+                <span class="material-symbols-outlined text-primary fs-5" data-icon="badge">badge</span>
+                <h2>1. Personal &amp; Academic Credentials</h2>
+              </div>
+
+              <div class="row g-3">
+                <!-- Full Legal Name -->
+                <div class="col-12">
+                  <label class="form-label small mb-1" for="fullName">
+                    Full Legal Name <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="person">person</span>
+                    <input class="form-control" id="fullName" name="fullName" placeholder="e.g. Alex Morgan" required="" type="text"/>
+                  </div>
+                </div>
+
+                <!-- Institutional Email Address -->
+                <div class="col-12 col-sm-6">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <label class="form-label small mb-0" for="studentEmail">
+                      Institutional Email <span class="text-danger">*</span>
+                    </label>
+                    <span class="d-none align-items-center gap-1 badge badge-primary" id="emailValidationChip">
+                      <span class="material-symbols-outlined" style="font-size: 13px;" data-icon="check_circle">check_circle</span>
+                      Verified Domain
+                    </span>
+                  </div>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="mail">mail</span>
+                    <input class="form-control" id="studentEmail" name="studentEmail" placeholder="a.morgan@campus.edu" required="" type="email"/>
+                  </div>
+                  <div class="form-text">
+                    Must be an active institutional domain (<span class="fw-semibold text-dark">@campus.edu</span>).
+                  </div>
+                </div>
+
+                <!-- Student ID (SIS ID) -->
+                <div class="col-12 col-sm-6">
+                  <label class="form-label small mb-1" for="studentId">
+                    Student SIS ID <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="tag">tag</span>
+                    <input class="form-control" id="studentId" name="studentId" pattern="^#?[0-9]{5,8}$" placeholder="#84920" required="" type="text"/>
+                  </div>
+                  <div class="form-text">
+                    5-8 digit SIS matriculation ID from student badge.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: Academic Standing & Department -->
+            <section>
+              <div class="section-header">
+                <span class="material-symbols-outlined text-primary fs-5" data-icon="account_balance">account_balance</span>
+                <h2>2. Academic Standing &amp; Faculty Department</h2>
+              </div>
+
+              <div class="row g-3">
+                <!-- Department / Degree Program -->
+                <div class="col-12">
+                  <label class="form-label small mb-1" for="department">
+                    Department &amp; Degree Program <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="domain">domain</span>
+                    <select class="form-select" id="department" name="department" required="" style="min-height: 48px; border-radius: 10px;">
+                      <option disabled="" selected="" value="">Select your enrolled faculty department...</option>
+                      <option value="School of Computing &amp; Data Sciences">School of Computing &amp; Data Sciences</option>
+                      <option value="Electrical &amp; Computer Engineering (ECE)">Electrical &amp; Computer Engineering (ECE)</option>
+                      <option value="Biomedical Engineering &amp; Biotech">Biomedical Engineering &amp; Biotech</option>
+                      <option value="Mechanical &amp; Aerospace Engineering">Mechanical &amp; Aerospace Engineering</option>
+                      <option value="Liberal Arts, Humanities &amp; Debate">Liberal Arts, Humanities &amp; Debate</option>
+                      <option value="School of Technology Management">School of Technology Management</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Current Academic Standing / Semester -->
+                <div class="col-12 col-sm-8">
+                  <label class="form-label small mb-1" for="standing">
+                    Current Academic Term <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="calendar_month">calendar_month</span>
+                    <select class="form-select" id="standing" name="standing" required="" style="min-height: 48px; border-radius: 10px;">
+                      <option disabled="" selected="" value="">Select current semester standing...</option>
+                      <option value="sem1">Semester 1 (Freshman - Fall Intake)</option>
+                      <option value="sem2">Semester 2 (Freshman - Spring Intake)</option>
+                      <option value="sem3">Semester 3 (Sophomore - Pre-Major)</option>
+                      <option value="sem4">Semester 4 (Sophomore - Mid-Track)</option>
+                      <option value="sem5">Semester 5 (Junior - Capstone Prep)</option>
+                      <option value="sem6">Semester 6 (Junior - Practicum)</option>
+                      <option value="sem7">Semester 7 (Senior - Thesis)</option>
+                      <option value="sem8">Semester 8 (Senior - Graduating Candidate)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Cumulative GPA (Optional) -->
+                <div class="col-12 col-sm-4">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <label class="form-label small mb-0" for="gpa">
+                      Cumulative GPA
+                    </label>
+                    <span class="small text-secondary fw-medium">Optional</span>
+                  </div>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="grade">grade</span>
+                    <input class="form-control" id="gpa" max="4.00" min="0.00" name="gpa" placeholder="3.84" step="0.01" type="number"/>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 3: Skill Baseline & Workshop Track -->
+            <section>
+              <div class="section-header">
+                <span class="material-symbols-outlined text-primary fs-5" data-icon="tune">tune</span>
+                <h2>3. Skill Baseline &amp; Workshop Calibration</h2>
+              </div>
+
+              <div class="d-flex flex-column gap-3">
+                <!-- Primary Technical Track -->
+                <div>
+                  <label class="form-label small mb-1" for="track">
+                    Primary Co-Curricular Track <span class="text-danger">*</span>
+                  </label>
+                  <div class="form-icon-input">
+                    <span class="material-symbols-outlined pe-none" data-icon="terminal">terminal</span>
+                    <select class="form-select" id="track" name="track" required="" style="min-height: 48px; border-radius: 10px;">
+                      <option disabled="" selected="" value="">Choose a club &amp; workshop calibration track...</option>
+                      <option value="topic-web">Frontend &amp; Web Engineering</option>
+                      <option value="topic-ai">AI &amp; Machine Learning</option>
+                      <option value="topic-cloud">Cloud &amp; Distributed Systems</option>
+                      <option value="topic-security">Cybersecurity &amp; Forensics</option>
+                      <option value="topic-robotics">Robotics &amp; Embedded IoT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Self-Assessed Skill Level (Radio Cards) -->
+                <div>
+                  <label class="form-label small mb-2">
+                    Self-Assessed Experience Level <span class="text-danger">*</span>
+                  </label>
+                  <div class="skill-cards">
+                    <!-- Beginner -->
+                    <label class="skill-card selected position-relative d-flex flex-column">
+                      <input checked="" name="skillLevel" type="radio" value="beginner"/>
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="fw-bold text-dark">Beginner</span>
+                        <span class="material-symbols-outlined text-primary fs-5" data-icon="psychology">psychology</span>
+                      </div>
+                      <p class="small text-secondary mb-0">
+                        Exploring fundamentals, eager to join mentorship groups and introductory bootcamps.
+                      </p>
+                    </label>
+
+                    <!-- Intermediate -->
+                    <label class="skill-card position-relative d-flex flex-column">
+                      <input name="skillLevel" type="radio" value="intermediate"/>
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="fw-bold text-dark">Intermediate</span>
+                        <span class="material-symbols-outlined text-primary fs-5" data-icon="code_blocks">code_blocks</span>
+                      </div>
+                      <p class="small text-secondary mb-0">
+                        Comfortable with collegiate projects, hackathons, and collaborative repos.
+                      </p>
+                    </label>
+
+                    <!-- Advanced -->
+                    <label class="skill-card position-relative d-flex flex-column">
+                      <input name="skillLevel" type="radio" value="advanced"/>
+                      <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="fw-bold text-dark">Advanced</span>
+                        <span class="material-symbols-outlined text-primary fs-5" data-icon="rocket_launch">rocket_launch</span>
+                      </div>
+                      <p class="small text-secondary mb-0">
+                        Production experience, open-source contributor, and technical competition lead.
+                      </p>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="alert alert-info mb-0" aria-label="Demo account information">
+              CampusOS V1 uses a shared demonstration password. The password is shown on the Login page and is not stored with your profile.
+            </section>
+
+            <!-- SECTION 5: Terms & Compliance Checkbox -->
+            <section class="pt-1">
+              <div class="form-check">
+                <input class="form-check-input" id="termsAgreement" required="" type="checkbox"/>
+                <label class="form-check-label small text-secondary" for="termsAgreement">
+                  I confirm that I am an enrolled student and understand this is a local CampusOS demonstration.
+                </label>
+              </div>
+            </section>
+
+            <!-- Actions -->
+            <div class="pt-2 d-flex flex-column gap-3">
+              <button class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 py-2" type="submit">
+                <span class="material-symbols-outlined fs-5" data-icon="how_to_reg">how_to_reg</span>
+                <span>Complete Registration &amp; Access Student Portal</span>
+              </button>
+              <div class="text-center">
+                <p class="small text-secondary mb-0">
+                  Already have an activated student or faculty account?
+                  <a class="text-primary fw-semibold text-decoration-none ms-1" href="login.html">Sign in here</a>
+                </p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Feedback Success Toast (Simulated Interaction) -->
+          <div class="d-none alert alert-primary border mt-4 mb-0 rounded-3" id="successToast">
+            <div class="d-flex align-items-center gap-3">
+              <span class="material-symbols-outlined text-primary fs-4" data-icon="check_circle">check_circle</span>
+              <div>
+                <h4 class="h6 fw-bold text-primary mb-1">Registration Transmitted!</h4>
+                <p class="small text-secondary mb-0">Check your student inbox for an activation link. Redirecting to CampusOS Student Dashboard...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Administrative Reassurance Micro-Footer -->
+      <div class="mt-4 text-center d-flex flex-column gap-1 px-3">
+        <div class="d-inline-flex align-items-center justify-content-center gap-2 small text-secondary">
+          <span class="material-symbols-outlined" style="font-size: 14px;" data-icon="shield">shield</span>
+          <span>Protected by Institutional SSO &amp; Multi-Factor Campus Authentication Protocol</span>
+        </div>
+        <p class="small text-secondary mb-0">
+          Need assistance with SIS verification? Contact the <a class="text-primary text-decoration-none" href="#" data-feature-unavailable>Office of Student Affairs</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPREHENSIVE FOOTER COMPONENT -->
+  <footer class="border-top bg-white mt-auto py-4">
+    <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
+      <div class="d-flex flex-column gap-2 align-items-center align-items-md-start">
+        <div class="d-flex align-items-center gap-2">
+          <span class="brand-mark" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span class="material-symbols-outlined" style="font-size: 14px;" data-icon="shield">shield</span>
+          </span>
+          <span class="fs-5 fw-bold text-dark">CampusOS</span>
+        </div>
+        <p class="small text-secondary mb-0">
+          © 2025 CampusOS Collegiate Network. Authorized University Partner.
+        </p>
+      </div>
+      <!-- Links Cluster -->
+      <nav class="d-flex flex-wrap justify-content-center align-items-center gap-4">
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>About Portal</a>
+        <a class="small text-secondary text-decoration-none" href="../public/clubs.html">Clubs Directory</a>
+        <a class="small text-secondary text-decoration-none" href="../public/events.html">Events Calendar</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Campus Safety</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Privacy Policy</a>
+        <a class="small text-secondary text-decoration-none" href="#" data-feature-unavailable>Terms of Governance</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

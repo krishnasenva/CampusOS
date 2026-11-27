@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Club Announcements | CampusOS Leader Portal</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/dashboard.css">
+    <script type="module" src="../js/pages/leader.js"></script>
+</head>
+<body class="dashboard-body">
+	<aside class="sidebar">
+		<a class="brand sidebar-brand" href="../index.html"><span class="brand-mark">C</span><span>CampusOS<small>Leader Portal</small></span></a>
+		<nav class="sidebar-nav" aria-label="Club leader navigation"><a href="dashboard.html">Overview</a><a href="my-club.html">My Club</a><a href="members.html">Members</a><a href="member-requests.html">Member Requests</a><a href="manage-events.html">Event Management</a><a href="proposals.html">Proposals</a><a href="calendar.html">Calendar</a><a class="active" href="announcements.html" aria-current="page">Announcements</a></nav>
+		<a class="logout-link" href="../auth/login.html">Log out</a>
+	</aside>
+	<div class="dashboard-shell">
+		<header class="dashboard-header"><h1 class="h5 mb-0">Club Announcements</h1><a class="btn btn-primary" href="#announcement-form">New Announcement</a></header>
+		<main class="dashboard-main">
+			<section class="dashboard-card" id="announcement-form" aria-labelledby="announcement-form-heading">
+				<h2 id="announcement-form-heading" class="h4">Create an Announcement</h2>
+				<form action="#" method="post"><div class="row g-3">
+					<div class="col-md-8"><label class="form-label" for="announcementTitle">Title</label><input class="form-control" id="announcementTitle" name="announcementTitle" type="text" maxlength="120" required></div>
+					<div class="col-md-4"><label class="form-label" for="announcementAudience">Audience</label><select class="form-select" id="announcementAudience" name="announcementAudience"><option>All club members</option><option>Event registrants</option><option>Club officers</option></select></div>
+					<div class="col-12"><label class="form-label" for="announcementMessage">Message</label><textarea class="form-control" id="announcementMessage" name="announcementMessage" rows="3" required></textarea></div>
+					<div class="col-md-6"><label class="form-label" for="announcementCategory">Category</label><select class="form-select" id="announcementCategory" name="announcementCategory"><option>General</option><option>Event update</option><option>Meeting</option><option>Opportunity</option></select></div>
+					<div class="col-md-6"><label class="form-label" for="publishDate">Publish date</label><input class="form-control" id="publishDate" name="publishDate" type="date"></div>
+				</div><button class="btn btn-primary mt-3" type="submit">Publish Announcement</button></form>
+			</section>
+			<section class="dashboard-card" aria-labelledby="published-announcements-heading">
+				<div class="card-heading"><h2 id="published-announcements-heading">Published Announcements</h2><span class="badge text-bg-secondary">AI &amp; ML Guild</span></div>
+				<article class="py-3 border-bottom"><div class="d-flex justify-content-between gap-3"><div><span class="badge text-bg-primary">Club update</span><h3 class="h5 mt-2">GPU Lab Hours Updated</h3></div><time datetime="2025-03-12" class="text-muted">Mar 12, 2025</time></div><p>Open lab hours are available Tuesdays and Thursdays from 4:00 PM to 7:00 PM.</p><p class="small text-muted mb-0">Sent to 185 members</p></article>
+				<article class="py-3"><div class="d-flex justify-content-between gap-3"><div><span class="badge text-bg-info">Volunteer opportunity</span><h3 class="h5 mt-2">Research Showcase Volunteers</h3></div><time datetime="2025-03-08" class="text-muted">Mar 8, 2025</time></div><p>Sign up to help with check-in and project demonstrations at the spring showcase.</p><p class="small text-muted mb-0">Sent to 185 members</p></article>
+			</section>
+		</main>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
